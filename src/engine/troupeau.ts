@@ -84,7 +84,7 @@ export class Troupeau {
     return c;
   }
 
-  maj(dt: number, t: number, joueur: { x: number; z: number; cap: number; couche: boolean }) {
+  maj(dt: number, t: number, joueur: { x: number; z: number; cap: number; couche: boolean; oeil?: { x: number; z: number } }) {
     const v = this.espece.corps.vitesse * 0.75;
     for (const c of this.membres) {
       if (t > c.fin) this.choisir(c, t);
@@ -116,7 +116,7 @@ export class Troupeau {
   }
 
   /** Répartition des corps : chacun est approché par quatre disques qui se repoussent. */
-  pousser(j: { x: number; z: number; cap: number; couche: boolean } | null) {
+  pousser(j: { x: number; z: number; cap: number; couche: boolean; oeil?: { x: number; z: number } } | null) {
     const corps: { x: number; z: number; cap: number; m: number }[] = this.membres.map((c) => Object.assign(c, { m: c.etat === 'repos' ? 5 : 1 }) as Congenere & { m: number });
     if (j) corps.push(Object.assign(j, { m: j.couche ? 5 : 1.4 }));
     const [hw, hd] = this.lieu.demi, R = this.espece.corps.rayon, bouger = (c: { x: number; z: number; cap: number }, o: number, dx: number, dz: number) => {
@@ -130,6 +130,11 @@ export class Troupeau {
           if (e <= 0) continue;
           const f = (e * 0.35) / d, s = A.m + B.m; bouger(A, p, (dx * f * B.m) / s, (dz * f * B.m) / s); bouger(B, q, (-dx * f * A.m) / s, (-dz * f * A.m) / s);
         }
+      }
+      // Aucun corps ne traverse l'œil du joueur, sinon on verrait l'intérieur d'un autre porc.
+      if (j?.oeil) for (const c of this.membres) for (const [p, rp] of [...APPUIS, [0.8, 0.4]]) {
+        const dx = c.x + Math.cos(c.cap) * p - j.oeil.x, dz = c.z - Math.sin(c.cap) * p - j.oeil.z, d = Math.hypot(dx, dz) || 0.01, e = R * rp + 0.12 - d;
+        if (e > 0) bouger(c, p, (dx / d) * e * 0.7, (dz / d) * e * 0.7);
       }
       for (const c of corps) for (const [p, rp] of APPUIS) {
         const r = R * 0.9 * rp, x = c.x + Math.cos(c.cap) * p, z = c.z - Math.sin(c.cap) * p;

@@ -141,7 +141,7 @@ export class Jeu {
     this.visite();
     if ((this.prochaineToux -= dt) < 0) { this.prochaineToux = 18 + Math.random() * 16; const v = this.lieu.casesVoisines[Math.floor(Math.random() * this.lieu.casesVoisines.length)]; this.bruit('toux', v.cx * 0.8, 0.4, v.cz * 0.8, 0.7); }
 
-    this.troupeau.maj(dt, this.t, J); this.lieu.maj(dt);
+    this.troupeau.maj(dt, this.t, Object.assign(J, { oeil: { x: this.vision.position.x, z: this.vision.position.z } })); this.lieu.maj(dt);
     const faim = ph.actif ? 1 : 0.15; this.odorat.maj(dt, faim, Math.max(this.lum, 0.25));
     if (J.couche) this.tourner(0, 0); else if (!this.avancer) { const d = Math.atan2(Math.sin(this.vision.lacet - J.cap), Math.cos(this.vision.lacet - J.cap)); if (Math.abs(d) > 1.1) J.cap += (d - Math.sign(d) * 1.1) * Math.min(1, dt * 5); }
 
