@@ -1,0 +1,58 @@
+{
+  "pays": "France",
+  "resume": "Un porc en engraissement, vers 100 kg, dans un bâtiment fermé sur sol ajouré.",
+  "justification": ["sol", "queue", "inactif", "espace"],
+  "debut": 6.5, "fin": 22, "dureeSecondes": 180,
+  "proportionsReference": { "inactif": 80, "alimentation": 10, "autre": 10 },
+  "avertissement": [
+    "Tu vas voir un élevage intensif : des porcs serrés, sur du béton, sans accès au dehors.",
+    "Tu entendras des grognements, un cri et des ventilateurs. Un congénère te mordillera.",
+    "Aucune mort, aucun sang. L'abattage n'est pas montré."
+  ],
+  "lumiere": { "allumage": 7, "extinction": 21 },
+  "phases": [
+    { "h": 6.5, "nom": "Fin de nuit", "actif": false },
+    { "h": 7.7, "nom": "Repas du matin", "actif": true },
+    { "h": 8.85, "nom": "Repos", "actif": false },
+    { "h": 11, "nom": "Exploration", "actif": true },
+    { "h": 11.6, "nom": "Repos", "actif": false },
+    { "h": 14.9, "nom": "Repas de l'après-midi", "actif": true },
+    { "h": 17.1, "nom": "Repos", "actif": false },
+    { "h": 19, "nom": "Exploration", "actif": true },
+    { "h": 19.4, "nom": "Repos", "actif": false },
+    { "h": 21, "nom": "Nuit", "actif": false }
+  ],
+  "cartes": [
+    { "h": 6.5, "id": "ouie" }, { "h": 7, "id": "lumiere" }, { "h": 7.32, "id": "voiles" }, { "h": 7.7, "id": "repas" }, { "h": 8.3, "id": "mangeoire" },
+    { "h": 8.95, "id": "inactif" }, { "h": 9.5, "id": "sol" }, { "h": 10.1, "id": "ammoniac" }, { "h": 11, "id": "fouiller" },
+    { "h": 11.7, "id": "espace" }, { "h": 12.4, "id": "queue" }, { "h": 14.1, "id": "ennui" }, { "h": 14.9, "id": "repas" },
+    { "h": 16.1, "id": "odorat" }, { "h": 17.2, "id": "champ" }, { "h": 17.9, "id": "couleurs" }, { "h": 18.5, "id": "nettete" },
+    { "h": 19.1, "id": "chaine" }, { "h": 19.8, "id": "inactif" }, { "h": 20.4, "id": "ennui" }, { "h": 21, "id": "nuit" }
+  ],
+  "evenements": [
+    { "h": 7.6, "type": "distribution" },
+    { "h": 13.1, "type": "contact", "carte": "mordille", "cote": 1, "secondes": { "doux": 2, "realiste": 5, "intense": 7 } },
+    { "h": 14.8, "type": "distribution" },
+    { "h": 18.8, "type": "dispute" }
+  ],
+  "toucher": { "sol": "sol", "fentes": "fentes", "porc": "queue", "mangeoire": "mangeoire", "abreuvoir": "boire", "chaine": "chaine", "voisin": "voisins", "odeur": "voiles", "lampe": "lumiere", "ventilateur": "ouie", "groin": "groin" },
+  "contexte": { "porc": "mordille", "sol": "fouiller", "mangeoire": "mangeoire", "abreuvoir": "boire", "chaine": "chaine" },
+  "lieu": {
+    "type": "enclos-ajoure",
+    "enclos": [3.3, 2.4],
+    "latte": 0.08, "fente": 0.018,
+    "salle": { "hauteur": 2.5, "couloir": 0.9 },
+    "groupe": 12, "voisins": 5,
+    "objets": [
+      { "type": "mangeoire", "pos": [1.42, 0, -0.75], "angle": 3.1416 },
+      { "type": "abreuvoir", "pos": [-1.6, 0, 0.8], "angle": 0 },
+      { "type": "chaine", "pos": [-0.2, 0, -1.06] }
+    ],
+    "ventilateurs": [[-1.1, 2.4, 2.2], [3.2, 2.4, 1.6]],
+    "textures": { "sol": "dirty_concrete_diff.jpg", "solRelief": "dirty_concrete_nor.jpg", "mur": "concrete_wall_008_diff.jpg" }
+  },
+  "odeurs": [
+    { "id": "ammoniac", "source": "sol", "couleur": [0.35, 0.55, 1.0], "nombre": 90, "force": 0.5 },
+    { "id": "aliment", "source": "mangeoire", "couleur": [1.0, 0.8, 0.25], "nombre": 70, "force": 0.8 }
+  ]
+}

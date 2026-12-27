@@ -1,0 +1,278 @@
+[
+ {
+  "id": "sol",
+  "niveau": "probable",
+  "texte": "Sous toi, des lattes de béton et des fentes. Pas de paille.",
+  "explication": "Le sol ajouré intégral, ou caillebotis, équipait environ 85 à 90 % des bâtiments porcins français en 2018. C'est une estimation, d'où le niveau « probable ». Elle compte des bâtiments, pas des animaux.",
+  "source": "chaire-bea",
+  "passage": "il représentait environ 85 à 90 % des bâtiments d’élevage français en 2018 (estimation)",
+  "population": "bâtiments porcins",
+  "pays": "France",
+  "annee": "2018",
+  "verifie": "2026-12-24"
+ },
+ {
+  "id": "fentes",
+  "niveau": "etabli",
+  "texte": "Les fentes entre les lattes laissent passer les déjections.",
+  "explication": "En France, une fente mesure au plus 18 mm et une latte de béton au moins 80 mm pour les porcs de cet âge. Le décor utilise ces deux valeurs.",
+  "source": "arrete-2003",
+  "passage": "18 mm pour les porcs de production […] 80 mm pour les porcs de production",
+  "population": "porcs de production",
+  "pays": "France",
+  "annee": "version de 2017",
+  "verifie": "2026-12-24"
+ },
+ {
+  "id": "espace",
+  "niveau": "probable",
+  "texte": "Douze corps dans environ 8 m².",
+  "explication": "Le minimum légal est de 0,65 m² par porc entre 85 et 110 kg. La scène montre ce minimum. Nous n'avons pas trouvé de mesure récente de l'espace réellement donné en France.",
+  "source": "arrete-2003",
+  "passage": "Plus de 85 et jusqu’à 110, 0,65.",
+  "population": "porcs de production",
+  "pays": "France",
+  "annee": "version de 2017",
+  "verifie": "2026-12-24"
+ },
+ {
+  "id": "inactif",
+  "niveau": "probable",
+  "texte": "Tu es couché. Un porc d'élevage est inactif environ 80 % du temps.",
+  "explication": "Le chiffre de 80 % d'inactivité, 10 % d'alimentation et 10 % d'autres comportements vient d'un ouvrage de 2001 cité par cette étude américaine. L'appliquer à un élevage français est une extrapolation.",
+  "source": "omalley-2021",
+  "passage": "pigs in commercial settings spend about 80% of their time inactive, 10% on ingestion, and 10% on other behaviors (Pond and Mersmann, 2001)",
+  "population": "porcs en élevage commercial",
+  "pays": "États-Unis",
+  "annee": "2001, cité en 2021",
+  "verifie": "2026-12-24"
+ },
+ {
+  "id": "repas",
+  "niveau": "probable",
+  "texte": "Les autres se lèvent. L'odeur de l'aliment arrive.",
+  "explication": "Dans un élevage sur caillebotis suivi heure par heure, l'alimentation du groupe montre un petit pic le matin et un plus grand l'après-midi, vers 16 h. L'horaire exact varie selon les porcs et les élevages.",
+  "source": "bus-2023",
+  "passage": "the group diurnal intake pattern was alternans (small morning peak, larger afternoon peak)",
+  "population": "110 porcs en engraissement",
+  "pays": "Allemagne",
+  "annee": "2020-2021",
+  "verifie": "2026-12-24"
+ },
+ {
+  "id": "mangeoire",
+  "niveau": "probable",
+  "texte": "Une place à la mangeoire, douze porcs.",
+  "explication": "Selon l'EFSA, il peut y avoir jusqu'à douze porcs par place à la mangeoire, selon le système. Attendre son tour est donc plausible, pas systématique.",
+  "source": "efsa-2022",
+  "passage": "The ratio of pigs to feeder space will vary between different feeding systems and may reach 12:1",
+  "population": "porcs en croissance",
+  "pays": "Union européenne",
+  "annee": "2022",
+  "verifie": "2026-12-24"
+ },
+ {
+  "id": "fouiller",
+  "niveau": "etabli",
+  "texte": "Ton groin pousse. Le béton ne cède pas.",
+  "explication": "Explorer et fouiller est un besoin comportemental du porc. Sans matière adaptée, il reporte ce comportement sur l'enclos et sur ses congénères.",
+  "source": "efsa-2022",
+  "passage": "Exploration is described as a behavioural need in pigs […] rearing pigs redirect this behaviour to pen fixtures and penmates when inadequate exploratory outlets are provided",
+  "population": "porcs en croissance",
+  "pays": "Union européenne",
+  "annee": "2022",
+  "verifie": "2026-12-24"
+ },
+ {
+  "id": "chaine",
+  "niveau": "probable",
+  "texte": "Une chaîne pend. C'est le seul objet à manipuler.",
+  "explication": "La loi française demande des matériaux à manipuler en quantité suffisante. L'EFSA note que l'objet suspendu, fixé en un seul point, remplace souvent la litière, et que les porcs s'y intéressent moins qu'à la paille. La part des élevages français qui n'ont qu'une chaîne n'a pas été trouvée.",
+  "source": "efsa-2022",
+  "passage": "Evidence suggests that pigs do not engage with this type of enrichment as much as with straw bedding",
+  "population": "porcs en croissance",
+  "pays": "Union européenne",
+  "annee": "2022",
+  "verifie": "2026-12-24"
+ },
+ {
+  "id": "mordille",
+  "niveau": "etabli",
+  "texte": "Un congénère mâchonne ton flanc.",
+  "explication": "Dans un milieu pauvre, les porcs reportent sur leurs congénères l'exploration qu'ils ne peuvent pas diriger vers le sol. L'EFSA relie ce report à davantage de lésions aux oreilles et à la queue. Le moment choisi ici est imaginé.",
+  "source": "efsa-2022",
+  "passage": "The redirection of exploratory behaviour can manifest as nosing, manipulation and chewing of penmates",
+  "population": "porcs en croissance",
+  "pays": "Union européenne",
+  "annee": "2022",
+  "verifie": "2026-12-24"
+ },
+ {
+  "id": "queue",
+  "niveau": "probable",
+  "texte": "Ta queue a été coupée. Celle des autres aussi.",
+  "explication": "En France, environ 95 % des porcs ont la queue coupée, selon la moyenne de cinq répondants (de 85 à 99 %). La coupe de routine est pourtant interdite dans l'Union européenne.",
+  "source": "queue-2018",
+  "passage": "France (5) 95 (85–99)",
+  "population": "porcs d'élevage, enquête auprès d'experts",
+  "pays": "France",
+  "annee": "2018",
+  "verifie": "2026-12-24"
+ },
+ {
+  "id": "ammoniac",
+  "niveau": "probable",
+  "texte": "L'air pique : l'ammoniac monte du lisier, sous les lattes.",
+  "explication": "Une étude a mesuré 11,9 ppm d'ammoniac en moyenne au-dessus d'un caillebotis avec stockage de lisier. L'EFSA juge qu'au-delà de 10 à 15 ppm la santé est menacée. Nous n'avons pas trouvé de mesure française.",
+  "source": "gaz-1995",
+  "passage": "In slatted floor system with liquid manure storage the average concentration of ammonia (11.9 ppm) was significantly higher",
+  "population": "porcs à l'engrais",
+  "pays": "non précisé dans le résumé",
+  "annee": "1995",
+  "verifie": "2026-12-24"
+ },
+ {
+  "id": "champ",
+  "niveau": "probable",
+  "texte": "Tu vois presque tout autour de toi, sauf derrière.",
+  "explication": "Le champ de vision du porc est d'environ 310°, dont 35 à 50° vus par les deux yeux. Le chiffre vient d'un article technique qui ne cite pas sa mesure d'origine.",
+  "source": "pig333",
+  "passage": "Pigs have a panoramic vision of 310º and binocular vision of 35-50º",
+  "population": "porc domestique",
+  "pays": "non précisé",
+  "annee": "non indiquée",
+  "verifie": "2026-12-24"
+ },
+ {
+  "id": "couleurs",
+  "niveau": "etabli",
+  "texte": "Tu vois des bleus et des jaunes. Le rouge et le vert se confondent.",
+  "explication": "L'œil du porc a deux types de cônes, avec des pics à 439 et 556 nm, contre trois chez la plupart des humains. L'image est recalculée avec ces deux valeurs. Ce que le porc voit vraiment reste inconnu.",
+  "source": "cones-1989",
+  "passage": "two classes of cones in the pig's eye having average maximum sensitivity (lambda max) at 439 nm and 556 nm",
+  "population": "porc domestique",
+  "pays": "non précisé",
+  "annee": "1989",
+  "verifie": "2026-12-24"
+ },
+ {
+  "id": "nettete",
+  "niveau": "probable",
+  "texte": "De loin, les détails se perdent.",
+  "explication": "Dans un test avec 20 porcs, l'acuité allait de 0,001 à 0,03, quand une bonne vue humaine vaut 1. Le flou utilise la meilleure valeur, 0,03. Ce test dépend aussi de l'apprentissage : l'œil pourrait faire mieux.",
+  "source": "acuite-2008",
+  "passage": "Visual acuity (ability to distinguish details and shapes) varied from 0.001 to 0.03",
+  "population": "20 porcs femelles de 4 mois",
+  "pays": "Pays-Bas",
+  "annee": "2007",
+  "verifie": "2026-12-24"
+ },
+ {
+  "id": "ouie",
+  "niveau": "etabli",
+  "texte": "Les ventilateurs ne s'arrêtent pas.",
+  "explication": "Le porc entend de 42 Hz à 40 500 Hz environ, donc plus aigu que l'humain. La loi demande d'éviter un bruit continu de 85 dB. Le niveau exact dans ce bâtiment est imaginé.",
+  "source": "son-2023",
+  "passage": "Pigs react to sounds from 42 Hz to 40.5 kHz, with a region of best sensitivity from 250 Hz to 16 kHz",
+  "population": "porc domestique",
+  "pays": "non précisé",
+  "annee": "1990, cité en 2023",
+  "verifie": "2026-12-24"
+ },
+ {
+  "id": "odorat",
+  "niveau": "etabli",
+  "texte": "Ton nez est très bien équipé.",
+  "explication": "Le génome du porc compte 1 113 gènes fonctionnels de récepteurs olfactifs, l'un des plus grands répertoires connus. Les voiles colorés sont une invention pour te les montrer.",
+  "source": "odorat-2012",
+  "passage": "including 1,113 functional OR genes and 188 pseudogenes",
+  "population": "génome du porc",
+  "pays": "non précisé",
+  "annee": "2012",
+  "verifie": "2026-12-24"
+ },
+ {
+  "id": "lumiere",
+  "niveau": "probable",
+  "texte": "La lumière s'allume.",
+  "explication": "La loi demande au moins 40 lux pendant 8 heures par jour. Les horaires choisis ici, de 7 h à 21 h, sont imaginés.",
+  "source": "arrete-2003",
+  "passage": "une lumière d’une intensité au moins égale à 40 lux pendant un minimum de huit heures par jour",
+  "population": "porcs",
+  "pays": "France",
+  "annee": "version de 2017",
+  "verifie": "2026-12-24"
+ },
+ {
+  "id": "cri-court",
+  "niveau": "etabli",
+  "texte": "Un grognement bref.",
+  "explication": "Sur 7 414 cris de 411 porcs, les cris courts étaient plutôt émis dans des situations jugées positives. C'est une tendance, pas une traduction.",
+  "source": "briefer-2022",
+  "passage": "Both types of calls were shorter […] in positive contexts than in negative ones",
+  "population": "411 porcs",
+  "pays": "Europe",
+  "annee": "2022",
+  "verifie": "2026-12-24"
+ },
+ {
+  "id": "cri-long",
+  "niveau": "etabli",
+  "texte": "Un cri long.",
+  "explication": "Dans la même étude, les cris longs étaient plutôt émis dans des situations jugées négatives : isolement, bagarre, contrainte. Ce que ressent l'animal n'est pas mesuré directement.",
+  "source": "briefer-2022",
+  "passage": "Both types of calls were shorter […] in positive contexts than in negative ones",
+  "population": "411 porcs",
+  "pays": "Europe",
+  "annee": "2022",
+  "verifie": "2026-12-24"
+ },
+ {
+  "id": "reponse",
+  "niveau": "imagine",
+  "texte": "Les autres dressent l'oreille.",
+  "explication": "La réaction des autres porcs est plausible mais inventée : aucune source lue ne décrit cette réponse précise."
+ },
+ {
+  "id": "ennui",
+  "niveau": "imagine",
+  "texte": "Rien ne change. Attendre, encore.",
+  "explication": "Personne ne sait ce que cela fait d'être ce porc. L'attente est notre façon de représenter un temps long dans un lieu pauvre."
+ },
+ {
+  "id": "voiles",
+  "niveau": "imagine",
+  "texte": "Ces voiles sont des odeurs.",
+  "explication": "Un écran ne sent rien. Bleu : l'ammoniac. Jaune : l'aliment. Ces couleurs sont une convention du simulateur, le porc ne voit pas les odeurs."
+ },
+ {
+  "id": "groin",
+  "niveau": "imagine",
+  "texte": "Ton groin, en bas de l'image.",
+  "explication": "Sa place dans l'image est un choix de mise en scène."
+ },
+ {
+  "id": "voisins",
+  "niveau": "probable",
+  "texte": "D'autres porcs, derrière les barreaux.",
+  "explication": "La loi demande que les porcs puissent voir d'autres porcs. La disposition des cases est imaginée.",
+  "source": "arrete-2003",
+  "passage": "de voir d’autres porcs",
+  "population": "porcs",
+  "pays": "France",
+  "annee": "version de 2017",
+  "verifie": "2026-12-24"
+ },
+ {
+  "id": "nuit",
+  "niveau": "imagine",
+  "texte": "La lumière s'éteint. La nuit est résumée.",
+  "explication": "Cette version s'arrête à 22 h. Une nuit surtout couchée est cohérente avec les données sur l'alimentation, mais nous ne l'avons pas chiffrée."
+ },
+ {
+  "id": "boire",
+  "niveau": "imagine",
+  "texte": "De l'eau, au bout d'une tétine.",
+  "explication": "L'abreuvoir à tétine est courant dans les études lues, mais sa place et son débit ici sont imaginés."
+ }
+]

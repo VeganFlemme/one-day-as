@@ -1,0 +1,24 @@
+{
+  "id": "cochon",
+  "nom": "Cochon",
+  "nomScientifique": "Sus scrofa domesticus",
+  "vision": {
+    "champDegres": 310,
+    "binoculaireDegres": 45,
+    "acuiteDecimale": 0.03,
+    "matriceCouleurs": [[0.2221, 0.7779, 0], [0.2221, 0.7779, 0], [-0.0072, 0.0072, 1]],
+    "matriceCalcul": "node tools/vision-matrix.mjs 439 556"
+  },
+  "corps": {
+    "oeilDebout": 0.56, "oeilCouche": 0.24, "avantOeil": 0.46, "rayon": 0.18,
+    "vitesse": 0.6, "museau": true
+  },
+  "action": { "defaut": "Fouiller", "mangeoire": "Manger", "abreuvoir": "Boire", "chaine": "Mâcher", "porc": "Flairer" },
+  "communication": {
+    "bouton": "Grogner", "aide": "maintenir : cri",
+    "court": { "son": "grognement", "affirmation": "cri-court" },
+    "long": { "son": "cri", "affirmation": "cri-long" },
+    "reponse": "reponse"
+  },
+  "affirmationsPerception": ["champ", "couleurs", "nettete", "ouie", "odorat"]
+}
