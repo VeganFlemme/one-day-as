@@ -1,4 +1,4 @@
-# Limites de l'étape 1 (cochon, 3 minutes)
+# Limites du prototype actuel (cochon, 3 minutes)
 
 ## Rendu et son
 - Les porcs sont modelés par calcul : peau, gestes et visage simplifiés. Pour mieux faire : un modèle 3D réalisé par un artiste.
