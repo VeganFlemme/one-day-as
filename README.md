@@ -1,8 +1,8 @@
-# one-day-as
+# Dans sa peau
 
-Live the most likely day of an animal's life, through its own senses. Sourced, playable in the browser.
+Un court-métrage interactif à la première personne, à vivre au casque : tu es l'animal du premier au dernier instant. Chaque fait a sa source. Jouable dans le navigateur, sur téléphone et ordinateur.
 
-**État : étape 1.** Trois minutes jouables dans la peau d'un porc d'élevage français. Voir [LIMITES.md](LIMITES.md) et [ASSETS.md](ASSETS.md).
+**État : prototype.** Trois minutes jouables dans la peau d'un porc d'élevage français, bientôt refaites. Voir le [cahier des charges](docs/CAHIER_DES_CHARGES.md), les [limites](LIMITES.md) et les [ressources](ASSETS.md).
 
 ```
 npm install

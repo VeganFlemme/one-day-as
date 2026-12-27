@@ -1,14 +1,27 @@
-# Une journée de… : règles du projet
+# Dans sa peau : règles du projet
 
-Répondre et écrire en français. Le cahier des charges complet fait foi ; ces règles priment.
+Répondre et écrire en français. Lire d'abord [docs/CAHIER_DES_CHARGES.md](docs/CAHIER_DES_CHARGES.md) : il fait foi. Ce fichier n'en est que le résumé. Nom public : « Dans sa peau » ; le dépôt reste `one-day-as`.
 
-1. **La journée la plus probable.** Montrer la journée statistiquement la plus probable pour l'espèce et le pays. Sans statistique, prendre le cas le mieux documenté et le dire à l'écran.
-2. **Ni édulcorer, ni exagérer.** L'ennui et l'attente font partie de l'expérience.
-3. **Aucune affirmation sans source ouverte et lue.** Ne jamais inventer un chiffre, une citation ou une adresse. Sinon, écrire que la donnée n'a pas été trouvée.
-4. **Trois niveaux toujours visibles** : établi, probable, imaginé. Le ressenti n'est jamais « établi ».
-5. **Zéro euro** de ressources et de services.
+**But** : un court-métrage interactif à la première personne, au casque, où l'on est l'animal du premier au dernier instant. La qualité de l'image et du son est la priorité.
 
-Autres décisions : abattage dans un épilogue facultatif, jamais dans la journée ; dès 13 ans ; intensité « Doux » par défaut ; téléphone d'abord ; rien n'est mis en ligne sans l'accord du porteur du projet ; arrêt à la fin de chaque étape.
+1. **La journée la plus probable** pour l'espèce, l'âge et le pays, ni édulcorée ni exagérée. Sans statistique, prendre le cas le mieux documenté et le dire. L'ennui et l'attente en font partie.
+2. **Aucune affirmation sans source ouverte et lue.** Ne jamais inventer un chiffre, une citation ou une adresse. Sinon, écrire que la donnée n'a pas été trouvée.
+3. **Trois niveaux** : établi, probable, imaginé. Le ressenti n'est jamais « établi ». Pendant l'expérience, peu de texte : une phrase courte à la fois. Niveaux et sources à la demande ou à la fin.
+4. **Téléphone et ordinateur ensemble**, à chaque étape : même code, cadrage composé pour chaque format.
+5. **Une vue lisible** : fenêtre normale par défaut, champ total de l'animal à certains moments seulement. Les sens arrivent un par un.
+6. **Zéro euro par défaut.** Un achat se propose avec son prix et attend l'accord. Le dépôt est public : aucun fichier payant, aucune clé, aucune donnée personnelle.
+7. **Rien de public sans accord explicite.** Dès 13 ans, pas de sang, abattage seulement dans un épilogue facultatif.
+8. **Accessibilité** : sous-titres des sons, mouvements réduits, pause et sortie toujours possibles ; compréhensible sans le son.
+
+## Méthode
+
+- Messages courts, une seule chose à regarder, une seule question à la fois.
+- Regarder soi-même les captures aux deux formats et corriger avant de montrer. Dire ce qui est raté ou non testé.
+- Une branche et une pull request par étape, arrêt à la fin de chacune. Fusion seulement quand les contrôles passent et que l'étape est validée.
+
+## État
+
+Étape 0 faite. Le code actuel est l'ancien prototype (un porc à l'engrais, trois minutes) : il ne suit pas encore le cahier des charges. Prochaine étape : 1, direction visuelle.
 
 ## Commandes
 
