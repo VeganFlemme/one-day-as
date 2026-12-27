@@ -21,7 +21,7 @@ Répondre et écrire en français. Lire d'abord [docs/CAHIER_DES_CHARGES.md](doc
 
 ## État
 
-Étapes 0 et 1 faites. Étape 2, chapitre « Naître » : `index.html`, à valider avant l'étape 3 (tests). Avant l'étape 4, en tirer un modèle de chapitre commun à toutes les espèces. `prototype.html` est l'ancien prototype, `direction.html` l'étude de l'étape 1. Espèces suivantes : [docs/ESPECES.md](docs/ESPECES.md).
+Étapes 0 et 1 faites. Étape 2, chapitre « Naître » : `index.html`, à valider avant l'étape 3 (tests). Avant l'étape 4, en tirer un modèle de chapitre commun à toutes les espèces. `prototype.html` est l'ancien prototype, `direction.html` l'étude de l'étape 1. Espèces suivantes : [docs/ESPECES.md](docs/ESPECES.md). Leurs sens, leur intelligence, leurs liens et leurs ressentis : [docs/BIOLOGIE.md](docs/BIOLOGIE.md).
 
 ## Commandes
 
