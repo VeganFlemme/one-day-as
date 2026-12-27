@@ -1,0 +1,59 @@
+{
+ "titre": "Entrer",
+ "annonce": "Tu vas être une vache laitière, le lendemain d’une naissance. Une minute et demie.",
+ "encore": "Encore",
+ "phrases": {
+  "rumine": [
+   "Tu rumines.",
+   "recit"
+  ],
+  "brosse": [
+   "La brosse. Tu pousses pour l’avoir.",
+   "brosse"
+  ],
+  "bien": [
+   "Là. Juste là.",
+   "recit"
+  ],
+  "appel": [
+   "Cette voix, tu la connais.",
+   "appel"
+  ],
+  "hier": [
+   "Il est né hier.",
+   "separe"
+  ],
+  "reponds": [
+   "Tu réponds.",
+   "voix"
+  ],
+  "barriere": [
+   "La barrière reste fermée.",
+   "recit"
+  ],
+  "traite": [
+   "C’est l’heure de la traite.",
+   "recit"
+  ],
+  "encore": [
+   "Il appelle encore.",
+   "veau"
+  ]
+ },
+ "fin": [
+  "Toi, tu peux sortir.",
+  "Elle, elle vivra six ans, en moyenne.",
+  "vie"
+ ],
+ "faits": [
+  "recit",
+  "couleurs",
+  "net",
+  "brosse",
+  "voix",
+  "appel",
+  "separe",
+  "veau",
+  "vie"
+ ]
+}

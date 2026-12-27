@@ -1,0 +1,27 @@
+{
+ "id": "poule",
+ "nom": "Poule pondeuse",
+ "nomScientifique": "Gallus gallus domesticus",
+ "vision": {
+  "champDegres": 300,
+  "binoculaireDegres": 30,
+  "acuiteDecimale": 0.2,
+  "matriceCouleurs": [
+   [
+    1,
+    0,
+    0
+   ],
+   [
+    0,
+    1,
+    0
+   ],
+   [
+    0,
+    0,
+    1
+   ]
+  ]
+ }
+}

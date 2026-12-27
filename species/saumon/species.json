@@ -1,0 +1,27 @@
+{
+ "id": "saumon",
+ "nom": "Saumon atlantique",
+ "nomScientifique": "Salmo salar",
+ "vision": {
+  "champDegres": 300,
+  "binoculaireDegres": 30,
+  "acuiteDecimale": 0.12,
+  "matriceCouleurs": [
+   [
+    1,
+    0,
+    0
+   ],
+   [
+    0,
+    1,
+    0
+   ],
+   [
+    0,
+    0,
+    1
+   ]
+  ]
+ }
+}

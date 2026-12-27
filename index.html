@@ -12,23 +12,18 @@
 <div id="bord-g" class="bord"></div><div id="bord-d" class="bord"></div>
 <p id="phrase" aria-live="polite"></p>
 <p id="sous-titre" aria-live="polite"></p>
-<div id="aide" aria-hidden="true"></div>
-<nav id="gestes" hidden>
-  <button id="b-agir" type="button" hidden><svg viewBox="0 0 24 24"><path d="M12 3c3.6 4.6 5.6 7.7 5.6 10.6a5.6 5.6 0 0 1-11.2 0C6.4 10.7 8.4 7.6 12 3z"/></svg><span>Téter</span><kbd>E</kbd></button>
-  <button id="b-voix" type="button" hidden><svg viewBox="0 0 24 24"><path d="M5 9.5v5M9.5 7a7 7 0 0 1 0 10M13.5 4.5a11 11 0 0 1 0 15M17.5 2.5a15 15 0 0 1 0 19"/></svg><span>Appeler</span><kbd>V</kbd></button>
-  <button id="b-yeux" type="button" hidden aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 10c2.6 3.4 5.6 5 9 5s6.4-1.6 9-5M12 15v3.2M6.7 13.6 5 16.3M17.3 13.6l1.7 2.7"/></svg><span>Fermer les yeux</span><kbd>Espace</kbd></button>
-</nav>
 <button id="b-pause" type="button" hidden aria-label="Pause"><svg viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></svg></button>
 
 <div id="voile" hidden></div>
 <main id="accueil" class="ecran">
   <h1>Qui es-tu ?</h1>
-  <button id="oeil" type="button" aria-label="Cochon"><span class="iris"></span></button>
+  <div id="yeux"></div>
 </main>
 <section id="entree" class="ecran" hidden>
   <h2>Mets un casque.</h2>
-  <p>Tu vas naître dans un élevage de cochons. Environ deux minutes, sans sang.</p>
-  <button id="b-naitre" class="plein" type="button">Naître</button>
+  <p id="annonce"></p>
+  <button id="b-entrer" class="plein" type="button">Entrer</button>
+  <button id="b-choix" class="lien" type="button">Choisir un autre animal</button>
   <div class="options"><label><input type="checkbox" id="o-st"> Sous-titres des sons</label><label><input type="checkbox" id="o-calme"> Mouvements réduits</label></div>
 </section>
 <section id="menu" class="ecran" hidden>
@@ -36,11 +31,11 @@
   <button id="b-reprendre" class="plein" type="button">Reprendre</button>
   <button id="b-sortir" class="lien" type="button">Sortir</button>
   <div class="options"><label><input type="checkbox" id="m-st"> Sous-titres des sons</label><label><input type="checkbox" id="m-calme"> Mouvements réduits</label></div>
-  <p class="touches">Souris ou glisser : regarder. ZQSD, WASD, flèches ou maintenir : avancer.<br><kbd>E</kbd> téter <kbd>V</kbd> appeler <kbd>Espace</kbd> fermer les yeux</p>
+  <p class="touches">L’histoire avance toute seule.<br>Souris, flèches ou glisser : regarder autour de toi.</p>
 </section>
 <section id="fin" class="ecran" hidden>
   <p class="grand" id="fin1"></p><p class="grand" id="fin2"></p>
-  <div id="portes"><button id="b-vrai" class="plein" type="button">Ce qui est vrai</button><button id="b-refaire" class="lien" type="button">Naître encore</button></div>
+  <div id="portes"><button id="b-vrai" class="plein" type="button">Ce qui est vrai</button><button id="b-refaire" class="lien" type="button">Encore</button><button id="b-autre" class="lien" type="button">Devenir quelqu’un d’autre</button></div>
 </section>
 <section id="vrai" class="ecran" hidden>
   <div class="page"><button id="b-retour" class="lien" type="button">Retour</button><h2>Ce qui est vrai</h2><ul id="faits"></ul><div id="credits"></div></div>

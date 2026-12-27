@@ -1,5 +1,7 @@
 {
  "titre": "Naître",
+ "annonce": "Tu vas naître dans un élevage de cochons. Une minute et demie, sans sang.",
+ "encore": "Naître encore",
  "phrases": {
   "chaleur": [
    "Il fait chaud.",
@@ -14,23 +16,27 @@
    "n-odeur"
   ],
   "yeux": [
-   "Ferme les yeux.",
+   "Tu sens plus que tu ne vois.",
    "n-yeux"
   ],
   "poil": [
-   "Suis le sens du poil.",
+   "Le poil te guide.",
    "n-poil"
   ],
   "places": [
    "Les places sont prises.",
    "n-places"
   ],
+  "tete": [
+   "Tu tètes.",
+   "n-lait"
+  ],
   "lait": [
    "Du lait.",
    "n-lait"
   ],
   "appel": [
-   "Appelle.",
+   "Tu appelles.",
    "n-voix"
   ],
   "entendu": [

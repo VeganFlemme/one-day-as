@@ -58,3 +58,22 @@
 
 ## Non testé
 - Vrais téléphones et ordinateurs : fluidité, chargement, vibration, son au casque. Le son n'a été que mesuré, pas écouté.
+
+# Les sept autres animaux, version brute
+
+Vache, poule, abeille, rat, saumon, cachalot, poulpe : un film guidé d'environ une minute et demie chacun. But : la vue d'ensemble, à affiner ensuite.
+
+## Ce qui est choisi ou simplifié
+- **Le récit** de chaque film est imaginé : des faits documentés, enchaînés en une journée probable et très raccourcie. La plongée du cachalot dure en vrai bien plus longtemps, la cage du saumon est bien plus large.
+- **Les corps** sont modelés par calcul. Les plus faibles : la tête de la vache, le corps du rat et les plumes des poules. Il n'y a aucun poil ni aucune plume séparés.
+- **L'image est plus nette** que la vue réelle de chaque espèce, pour rester lisible. L'ultraviolet de l'abeille et de la poule ne peut pas être montré : l'abeille le voit ici en violet clair, la poule n'a que des rouges plus vifs.
+- **Les couleurs des autres sens** (odeur, ondes, courant, échos) sont une convention, pas une perception connue.
+- **Sons** : vrais enregistrements libres pour les voix et les lieux, mais pas des mêmes individus ni des mêmes élevages que ceux montrés. Cœur, souffle, clics de proximité du cachalot, bourdon de la danse, métal et frottements : synthétiques. Les cris du rat sont ralentis pour être audibles.
+
+## À vérifier
+- Les faits ont été relevés dans des passages lus des articles, mais **personne d'autre ne les a relus**. À faire avant toute mise en ligne, comme pour « Naître ».
+- Le saumon : la ligne latérale est bien établie, mais ce qu'elle lui fait ressentir dans une cage est imaginé.
+
+## Non testé
+- Vrais téléphones et ordinateurs : fluidité, chargement, vibration. Le son n'a pas été écouté.
+- Compréhension par quelqu'un qui découvre les films.

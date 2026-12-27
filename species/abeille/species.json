@@ -1,0 +1,27 @@
+{
+ "id": "abeille",
+ "nom": "Abeille ouvrière",
+ "nomScientifique": "Apis mellifera",
+ "vision": {
+  "champDegres": 310,
+  "binoculaireDegres": 30,
+  "acuiteDecimale": 0.013,
+  "matriceCouleurs": [
+   [
+    1,
+    0,
+    0
+   ],
+   [
+    0,
+    1,
+    0
+   ],
+   [
+    0,
+    0,
+    1
+   ]
+  ]
+ }
+}

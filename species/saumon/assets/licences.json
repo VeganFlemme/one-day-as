@@ -1,0 +1,24 @@
+[
+ {
+  "fichier": "voix.mp3",
+  "titre": "Salmon behavioural response to robots in an aquaculture sea cage",
+  "source": "https://zenodo.org/records/4931418",
+  "licence": "CC0 1.0",
+  "auteur": "Maarja Kruusmaa et collègues",
+  "modification": "extrait, filtré, assemblé"
+ },
+ {
+  "fichier": "voix.mp3",
+  "titre": "boat propeller under water",
+  "source": "https://freesound.org/s/711457/",
+  "licence": "CC BY 4.0",
+  "auteur": "klankbeeld",
+  "modification": "extrait, filtré, assemblé"
+ },
+ {
+  "fichier": "voix.json",
+  "titre": "Repères des sons",
+  "source": "projet",
+  "licence": "projet"
+ }
+]

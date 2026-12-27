@@ -1,0 +1,59 @@
+{
+ "titre": "Entrer",
+ "annonce": "Tu vas être un saumon d’élevage. Une minute et demie, sans sang.",
+ "encore": "Encore",
+ "phrases": {
+  "milliers": [
+   "Vous êtes des milliers.",
+   "foule"
+  ],
+  "sens": [
+   "Tu sens l’eau que les autres poussent.",
+   "ligne"
+  ],
+  "flash": [
+   "Un éclair.",
+   "lumiere"
+  ],
+  "repas": [
+   "Il annonce le repas.",
+   "lumiere"
+  ],
+  "filet": [
+   "Le filet. Toujours le même cercle.",
+   "recit"
+  ],
+  "serre": [
+   "L’eau se remplit de corps.",
+   "foule"
+  ],
+  "chaud": [
+   "L’eau devient chaude.",
+   "poux"
+  ],
+  "heurte": [
+   "Tu heurtes les parois.",
+   "chaud"
+  ],
+  "tourne": [
+   "Tu tournes encore.",
+   "recit"
+  ]
+ },
+ "fin": [
+  "Toi, tu peux sortir.",
+  "Lui, il tournera environ deux ans.",
+  "vie"
+ ],
+ "faits": [
+  "recit",
+  "foule",
+  "ligne",
+  "ouie",
+  "lumiere",
+  "poux",
+  "chaud",
+  "image",
+  "vie"
+ ]
+}

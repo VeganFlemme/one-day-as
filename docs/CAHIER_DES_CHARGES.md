@@ -37,6 +37,8 @@ Un seul jeu web, un seul code, un seul lien, sans compte ni installation. Même 
 - Qualité automatique selon l'appareil : modèles, textures, ombres, brume et nombre d'animaux. L'ordinateur reçoit une image plus riche, mais aucune information ni émotion ne dépend de cette qualité.
 - La progression est gardée dans le navigateur, sans synchronisation entre appareils.
 
+> **Décision du 27 décembre 2026, qui prime sur la section 5 et sur tout le reste.** « On doit vivre et ressentir à la place de l'animal, mais pas le contrôler. » Ce n'est pas un jeu vidéo : l'histoire avance toute seule. On tourne la tête, on ferme les yeux si l'on veut, et rien d'autre. Pas d'action, pas de voix à déclencher, rien à réussir. Ensuite : d'abord une première version simple de tous les animaux, puis on affine au fur et à mesure.
+
 ## 5. Actions
 
 - Regarder, avancer, une action qui change selon le corps (téter, fouiller, butiner, plonger), une voix : les autres répondent, ou ne répondent pas.

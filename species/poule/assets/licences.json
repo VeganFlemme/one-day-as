@@ -1,0 +1,32 @@
+[
+ {
+  "fichier": "voix.mp3",
+  "titre": "hens running about",
+  "source": "https://freesound.org/s/194939/",
+  "licence": "CC BY 4.0",
+  "auteur": "soundmary",
+  "modification": "extrait, filtré, assemblé"
+ },
+ {
+  "fichier": "voix.mp3",
+  "titre": "chicken_freesound",
+  "source": "https://freesound.org/s/96958/",
+  "licence": "CC0 1.0",
+  "auteur": "deia15",
+  "modification": "extrait, filtré, assemblé"
+ },
+ {
+  "fichier": "voix.mp3",
+  "titre": "Chicken Alarm Call",
+  "source": "https://freesound.org/s/316921/",
+  "licence": "CC0 1.0",
+  "auteur": "Rudmer_Rotteveel",
+  "modification": "extrait, filtré, assemblé"
+ },
+ {
+  "fichier": "voix.json",
+  "titre": "Repères des sons",
+  "source": "projet",
+  "licence": "projet"
+ }
+]

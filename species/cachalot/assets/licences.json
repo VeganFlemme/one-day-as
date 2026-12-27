@@ -1,0 +1,32 @@
+[
+ {
+  "fichier": "voix.mp3",
+  "titre": "Dominica Sperm Whale Project, codas",
+  "source": "https://huggingface.co/datasets/orrp/DSWP",
+  "licence": "CC BY 4.0",
+  "auteur": "Dominica Sperm Whale Project",
+  "modification": "extrait, filtré, assemblé"
+ },
+ {
+  "fichier": "voix.mp3",
+  "titre": "Sperm whale clicks",
+  "source": "https://www.fisheries.noaa.gov/national/science-data/sounds-ocean-mammals",
+  "licence": "domaine public (administration des États-Unis)",
+  "auteur": "NOAA Fisheries",
+  "modification": "extrait, filtré, assemblé"
+ },
+ {
+  "fichier": "voix.mp3",
+  "titre": "MovingShip Preview Subset",
+  "source": "https://zenodo.org/records/24652482",
+  "licence": "CC BY 4.0",
+  "auteur": "Chen Ling et collègues",
+  "modification": "extrait, filtré, assemblé"
+ },
+ {
+  "fichier": "voix.json",
+  "titre": "Repères des sons",
+  "source": "projet",
+  "licence": "projet"
+ }
+]

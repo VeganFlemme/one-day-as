@@ -1,0 +1,59 @@
+{
+ "titre": "Entrer",
+ "annonce": "Tu vas être un cachalot. Une minute et demie, dans le noir des profondeurs.",
+ "encore": "Encore",
+ "phrases": {
+  "ne": [
+   "Un petit vient de naître.",
+   "naissance"
+  ],
+  "souleve": [
+   "Chacune le soulève.",
+   "naissance"
+  ],
+  "plonges": [
+   "Tu plonges.",
+   "plongee"
+  ],
+  "noir": [
+   "Plus de lumière.",
+   "recit"
+  ],
+  "cliques": [
+   "Tu cliques. Le noir se dessine.",
+   "clic"
+  ],
+  "bouge": [
+   "Quelque chose bouge.",
+   "buzz"
+  ],
+  "navire": [
+   "Un navire.",
+   "navire"
+  ],
+  "tiens": [
+   "Les tiens t’appellent.",
+   "clan"
+  ],
+  "entends": [
+   "Tu les entends mal.",
+   "recit"
+  ]
+ },
+ "fin": [
+  "Toi, tu peux sortir.",
+  "Elle peut vivre soixante ans, si aucun navire ne la heurte.",
+  "vie"
+ ],
+ "faits": [
+  "recit",
+  "naissance",
+  "plongee",
+  "clic",
+  "buzz",
+  "clan",
+  "navire",
+  "couleurs",
+  "vie"
+ ]
+}

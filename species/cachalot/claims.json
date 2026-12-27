@@ -1,0 +1,104 @@
+[
+ {
+  "id": "recit",
+  "niveau": "imagine",
+  "texte": "Cette plongée est resserrée.",
+  "explication": "Une vraie plongée dure environ trois quarts d’heure. Le film mêle une naissance observée et une rencontre avec un navire : deux moments réels, mais pas le même jour."
+ },
+ {
+  "id": "naissance",
+  "niveau": "probable",
+  "texte": "Chacun le soulève.",
+  "explication": "Lors d’une naissance filmée, les onze membres d’un groupe étaient là. Ils ont soulevé le nouveau-né hors de l’eau pendant les heures qui ont suivi.",
+  "source": "aluma-2026",
+  "passage": "All 11 members from sperm whale \"Unit A\" were present and participated in the birth, which lasted 34 min from the time the flukes emerged until the completion of delivery",
+  "population": "un groupe de onze cachalots",
+  "pays": "Dominique",
+  "annee": "2026",
+  "verifie": "2026-12-27"
+ },
+ {
+  "id": "plongee",
+  "niveau": "etabli",
+  "texte": "Tu plonges.",
+  "explication": "En moyenne, 45 minutes sous l’eau puis 9 minutes en surface, entre 644 et 985 mètres de fond selon la région.",
+  "source": "watwood-2006",
+  "passage": "The maximum depth of dive averaged by individual differed across the three regions and was 985 m (SD = 124",
+  "population": "37 cachalots",
+  "pays": "Atlantique, golfe du Mexique, mer Ligure",
+  "annee": "2006",
+  "verifie": "2026-12-27"
+ },
+ {
+  "id": "clic",
+  "niveau": "etabli",
+  "texte": "Tu cliques. Le noir se dessine.",
+  "explication": "Son clic est le son animal le plus fort mesuré à cette date. L’écho lui dit ce qu’il y a devant. Les points de lumière sont notre façon de le montrer.",
+  "source": "mohl-2003",
+  "passage": "The sound levels measured make sperm whale clicks by far the loudest of sounds recorded from any biological source",
+  "population": "cachalots mâles",
+  "pays": "Norvège",
+  "annee": "2003",
+  "verifie": "2026-12-27"
+ },
+ {
+  "id": "buzz",
+  "niveau": "etabli",
+  "texte": "Tes clics s’accélèrent.",
+  "explication": "Près d’une proie, les clics s’enchaînent en grésillement et le corps tourne.",
+  "source": "miller-2004",
+  "passage": "creaks are an echolocation signal adapted for foraging",
+  "population": "cachalots équipés",
+  "pays": "Atlantique, golfe du Mexique, mer Ligure",
+  "annee": "2004",
+  "verifie": "2026-12-27"
+ },
+ {
+  "id": "clan",
+  "niveau": "etabli",
+  "texte": "Les tiens t’appellent.",
+  "explication": "Des clans partagent les mêmes suites de clics, les codas, sans doute apprises les uns des autres.",
+  "source": "cantor-2015",
+  "passage": "Cultural transmission seems key in the partitioning of sperm whales into sympatric clans",
+  "population": "cachalots",
+  "pays": "Pacifique",
+  "annee": "2015",
+  "verifie": "2026-12-27"
+ },
+ {
+  "id": "navire",
+  "niveau": "probable",
+  "texte": "Un navire.",
+  "explication": "Aux Canaries, les collisions avec des navires tuent sans doute plus de cachalots qu’il n’en naît.",
+  "source": "fais-2016",
+  "passage": "the area experiences one of the highest reported rates of sperm whale ship-strike in the world",
+  "population": "cachalots des Canaries",
+  "pays": "Espagne",
+  "annee": "2016",
+  "verifie": "2026-12-27"
+ },
+ {
+  "id": "couleurs",
+  "niveau": "probable",
+  "texte": "Tu ne vois sans doute pas les couleurs.",
+  "explication": "Les baleines à dents étudiées n’ont qu’un type de cône. Le résumé lu ne dit pas si le cachalot en fait partie.",
+  "source": "peichl-2001",
+  "passage": "the S-cones may have been lost in all whales and seals",
+  "population": "baleines à dents et phoques",
+  "pays": "laboratoire",
+  "annee": "2001",
+  "verifie": "2026-12-27"
+ },
+ {
+  "id": "vie",
+  "niveau": "etabli",
+  "texte": "Jusqu’à soixante ans.",
+  "explication": "Un cachalot peut vivre jusqu’à 60 ans.",
+  "source": "noaa-cachalot",
+  "passage": "Lifespan Up to 60 years",
+  "population": "cachalots",
+  "pays": "États-Unis",
+  "annee": "2026",
+  "verifie": "2026-12-27"
+ }
+]

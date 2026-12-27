@@ -1,0 +1,55 @@
+{
+ "titre": "Entrer",
+ "annonce": "Tu vas être un poulpe. Une minute et demie, au fond de la mer.",
+ "encore": "Encore",
+ "phrases": {
+  "trou": [
+   "Tu es chez toi.",
+   "recit"
+  ],
+  "goute": [
+   "Tes ventouses goûtent.",
+   "gout"
+  ],
+  "bras": [
+   "Ton bras cherche sans toi, ou presque.",
+   "bras"
+  ],
+  "crabe": [
+   "Un crabe.",
+   "recit"
+  ],
+  "poisson": [
+   "Un poisson chasse avec toi.",
+   "chasse"
+  ],
+  "dors": [
+   "Tu dors. Ta peau change.",
+   "sommeil"
+  ],
+  "abri": [
+   "Un nouvel abri.",
+   "casier"
+  ],
+  "monte": [
+   "Il monte.",
+   "casier"
+  ]
+ },
+ "fin": [
+  "Toi, tu peux sortir.",
+  "Lui, il vit un à deux ans.",
+  "vie"
+ ],
+ "faits": [
+  "recit",
+  "gout",
+  "bras",
+  "chasse",
+  "sommeil",
+  "douleur",
+  "casier",
+  "image",
+  "vie"
+ ]
+}

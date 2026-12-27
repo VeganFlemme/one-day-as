@@ -1,0 +1,98 @@
+[
+ {
+  "id": "recit",
+  "niveau": "imagine",
+  "texte": "Cette journée est composée.",
+  "explication": "Un saumon en cage marine : nage en rond, repas, puis un traitement contre les poux. Un tel traitement n’a pas lieu tous les jours."
+ },
+ {
+  "id": "foule",
+  "niveau": "etabli",
+  "texte": "Vous êtes serrés.",
+  "explication": "Dans une cage, les saumons se rassemblent à certaines profondeurs : 1,5 à 5 fois la densité prévue, jusqu’à 20 fois dans des cas extrêmes.",
+  "source": "oppedal-2011",
+  "passage": "at densities 1.5 to 5 times their stocked density, and up to 20 times in extreme cases",
+  "population": "saumons atlantiques en cage",
+  "pays": "synthèse internationale",
+  "annee": "2011",
+  "verifie": "2026-12-27"
+ },
+ {
+  "id": "ligne",
+  "niveau": "probable",
+  "texte": "Tu sens l’eau que les autres poussent.",
+  "explication": "Le long du corps, la ligne latérale perçoit les changements de pression. Chez les poissons en banc, elle aide à ne pas heurter ses voisins. Mesuré sur d’autres espèces, pas sur ce saumon.",
+  "source": "allibhai-2023",
+  "passage": "the lateral line modulates the repulsion of near neighbors to avoid collision by detecting changes in water pressure",
+  "population": "poissons en banc, autres espèces",
+  "pays": "synthèse",
+  "annee": "2023",
+  "verifie": "2026-12-27"
+ },
+ {
+  "id": "ouie",
+  "niveau": "probable",
+  "texte": "Tu n’entends que les graves.",
+  "explication": "Le saumon atlantique entend environ de 100 à 380 Hz. Le bruit de l’eau et des moteurs est dans ces graves.",
+  "source": "zhang-2025",
+  "passage": "Atlantic salmon have a hearing range of about 100–380 Hz",
+  "population": "saumons atlantiques",
+  "pays": "laboratoire",
+  "annee": "1978, cité en 2025",
+  "verifie": "2026-12-27"
+ },
+ {
+  "id": "lumiere",
+  "niveau": "probable",
+  "texte": "La lumière annonce le repas.",
+  "explication": "Une lumière qui clignote effraie d’abord les saumons. Après 19 essais environ, ils l’attendent : elle annonce la nourriture.",
+  "source": "bratland-2010",
+  "passage": "showed clear anticipatory behaviour already after about 19 trials",
+  "population": "saumons atlantiques",
+  "pays": "Norvège",
+  "annee": "2010",
+  "verifie": "2026-12-27"
+ },
+ {
+  "id": "poux",
+  "niveau": "probable",
+  "texte": "L’eau devient chaude.",
+  "explication": "Pour décoller les poux, certains élevages passent les saumons dans une eau chaude. De tous les traitements comparés, c’est celui qui a le plus augmenté la mortalité.",
+  "source": "myhre-2020",
+  "passage": "thermal operations caused greatest mortality increase",
+  "population": "saumons d’élevage",
+  "pays": "Norvège",
+  "annee": "2020",
+  "verifie": "2026-12-27"
+ },
+ {
+  "id": "chaud",
+  "niveau": "probable",
+  "texte": "Tu heurtes les parois.",
+  "explication": "Au-dessus de 28 °C, les saumons nagent vite, heurtent les parois et secouent la tête. Les auteurs y voient des signes de douleur. La température des vrais bains n’a pas été vérifiée pour ce film.",
+  "source": "nilsson-2019",
+  "passage": "salmon transferred to temperatures above 28 °C showed instant behavioural responses indicative of nociception or pain",
+  "population": "saumons atlantiques",
+  "pays": "Norvège",
+  "annee": "2019",
+  "verifie": "2026-12-27"
+ },
+ {
+  "id": "image",
+  "niveau": "imagine",
+  "texte": "L’image est approchée.",
+  "explication": "Ses couleurs et sa netteté n’ont pas été calculées : aucune mesure sur ce saumon n’a été lue. La teinte vient de l’eau."
+ },
+ {
+  "id": "vie",
+  "niveau": "etabli",
+  "texte": "Environ deux ans.",
+  "explication": "Dans les cages marines, les saumons grossissent environ deux ans avant d’être abattus.",
+  "source": "noaa-saumon",
+  "passage": "until they are large enough to be harvested (approximately two years)",
+  "population": "saumons atlantiques d’élevage",
+  "pays": "États-Unis",
+  "annee": "2026",
+  "verifie": "2026-12-27"
+ }
+]

@@ -62,6 +62,8 @@ export class Maternite {
   attention = 0;
   /** Effort pour se retourner (0 à 1), et ouverture de la gueule quand elle grogne. */
   effort = 0; gueule = 0;
+  /** Quand le lait vient, tous les petits tètent plus fort. */
+  elan = 0;
 
   constructor(f: Fichiers, q: Qualite, modeleLibre?: THREE.Object3D, placement?: Placement) {
     const s = this.scene; s.background = new THREE.Color(0x060506); s.fog = new THREE.FogExp2(0x120c0a, 0.27);
@@ -148,7 +150,7 @@ export class Maternite {
     let mats = 0;
     for (const p of choix ? places : places.slice(0, q.petits)) {
       if (sansTruie && p.tetine !== undefined) continue;
-      const src = f[p.pose], racine = new THREE.Group(), clone = this.cloner(src), m = clone.m; m.material = matierePeau(base, { rose: 0.8, sale: 0.25, clair: 0.62 + ((mats * 29) % 11) / 60, graine: mats++ * 3.1, echelle: 0.17 }); m.castShadow = m.receiveShadow = true; m.frustumCulled = false;
+      const src = f[p.pose], racine = new THREE.Group(), clone = this.cloner(src), m = clone.m; m.material = matierePeau(base, { rose: 0.8, sale: 0.25, clair: p.role === 'moi' ? 0.3 : 0.62 + ((mats * 29) % 11) / 60, graine: mats++ * 3.1, echelle: 0.17 }); m.castShadow = m.receiveShadow = true; m.frustumCulled = false;
       racine.add(clone.g); this.scene.add(racine); if (p.pose !== 'couche') this.contact(racine); const k = 0.94 + ((mats * 37) % 13) / 100; racine.scale.setScalar(k);
       if (p.tetine !== undefined) {
         const t = f.tetines[p.tetine]; racine.rotation.set(-(p.haut ?? 0), -Math.PI / 2 + (p.cap ?? 0), 0, 'YXZ'); racine.updateMatrixWorld(true);
@@ -208,7 +210,7 @@ export class Maternite {
         this.tourner(p.os['Bip001_L_Forearm_3'], c, -a * 0.7 * Math.max(0, Math.cos(k))); this.tourner(p.os['Bip001_R_Forearm_8'], c, -a * 0.7 * Math.max(0, Math.cos(k + Math.PI)));
       }
       if (p.pose === 'couche') { const n = p.os['Belly_31']; if (n) n.position.addScalar(Math.sin(t * 2.6 + p.phase) * 0.012 * mouvement); }
-      if (p.pose === 'tete') { const n = p.os['neck_28']; this.tourner(n, X, Math.sin(t * 7 + p.phase) * 0.025 * mouvement); this.tourner(n, Y, Math.sin(t * 1.1 + p.phase) * 0.03 * mouvement); } }
+      if (p.pose === 'tete') { const n = p.os['neck_28']; this.tourner(n, X, Math.sin(t * 7 + p.phase) * (0.025 + 0.05 * this.elan) * mouvement); this.tourner(n, Y, Math.sin(t * 1.1 + p.phase) * 0.03 * mouvement); } }
     this.lampe.intensity = 8.5 * (1 + 0.012 * Math.sin(t * 13) * mouvement);
     (this.cone.material as THREE.ShaderMaterial).uniforms.t.value = t; (this.poussiere.material as THREE.ShaderMaterial).uniforms.t.value = t * mouvement;
   }

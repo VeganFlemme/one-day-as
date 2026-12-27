@@ -2,7 +2,7 @@
 
 Répondre et écrire en français. Lire d'abord [docs/CAHIER_DES_CHARGES.md](docs/CAHIER_DES_CHARGES.md) : il fait foi. Ce fichier n'en est que le résumé. Nom public : « Dans sa peau » ; le dépôt reste `one-day-as`.
 
-**But** : un court-métrage interactif à la première personne, au casque, où l'on est l'animal du premier au dernier instant. La qualité de l'image et du son est la priorité.
+**But** : un film à la première personne, au casque, où l'on est l'animal du premier au dernier instant. **On vit et on ressent à sa place, on ne le contrôle pas** : l'histoire avance seule ; on tourne la tête et on peut fermer les yeux, rien d'autre. D'abord une version simple de tous les animaux, puis on affine. La qualité de l'image et du son est la priorité.
 
 1. **La journée la plus probable** pour l'espèce, l'âge et le pays, ni édulcorée ni exagérée. Sans statistique, prendre le cas le mieux documenté et le dire. L'ennui et l'attente en font partie.
 2. **Aucune affirmation sans source ouverte et lue.** Ne jamais inventer un chiffre, une citation ou une adresse. Sinon, écrire que la donnée n'a pas été trouvée.
@@ -21,7 +21,7 @@ Répondre et écrire en français. Lire d'abord [docs/CAHIER_DES_CHARGES.md](doc
 
 ## État
 
-Étapes 0 et 1 faites. Étape 2, chapitre « Naître » : `index.html`, à valider avant l'étape 3 (tests). Avant l'étape 4, en tirer un modèle de chapitre commun à toutes les espèces. `prototype.html` est l'ancien prototype, `direction.html` l'étude de l'étape 1. Espèces suivantes : [docs/ESPECES.md](docs/ESPECES.md). Leurs sens, leur intelligence, leurs liens et leurs ressentis : [docs/BIOLOGIE.md](docs/BIOLOGIE.md).
+Étapes 0 à 2 faites. Étape 3 en cours : les huit animaux ont chacun un film guidé, encore brut pour les sept nouveaux (vache, poule, abeille, rat, saumon, cachalot, poulpe). Restent la relecture de leurs faits, les finitions, puis le test par cinq personnes ([docs/TESTS.md](docs/TESTS.md)). Le modèle de chapitre commun est tiré de « Naître » : [docs/MODELE_CHAPITRE.md](docs/MODELE_CHAPITRE.md). `prototype.html` est l'ancien prototype, `direction.html` l'étude de l'étape 1. Espèces suivantes : [docs/ESPECES.md](docs/ESPECES.md). Leurs sens, leur intelligence, leurs liens et leurs ressentis : [docs/BIOLOGIE.md](docs/BIOLOGIE.md).
 
 ## Commandes
 
@@ -37,7 +37,7 @@ Répondre et écrire en français. Lire d'abord [docs/CAHIER_DES_CHARGES.md](doc
 
 - `src/engine/` et `src/senses/` ne nomment aucune espèce ; tout ce qui est propre à l'une d'elles est dans `species/<espece>/`.
 - `src/scenes/` : décor et animaux de la case (`maternite.ts`), peau et soies (`peau.ts`), yeux humains ou de cochon (`regard.ts`).
-- `src/film.ts` : écrans, réglages, boucle. `src/chapitres/naitre.ts` : l'histoire, étape par étape. `src/scenes/sens.ts` : ondes, odeur, toucher.
+- `src/film.ts` : écrans, réglages, boucle. `src/engine/chapitre.ts` : ce que tous les chapitres partagent. `src/animal.ts` : la fiche qu'une espèce remet au film. `species/cochon/chapitres/naitre.ts` : l'histoire, étape par étape. `src/scenes/sens.ts` : ondes, odeur, toucher.
 - `species/cochon/chapitres/naitre.json` : phrases et faits du chapitre, chacun lié à `claims.json`.
 - `index.html#essai&etape=tetee` ouvre une étape sans l'animer : `essai.avancerDe(dt)`, puis `essai.dessiner(dt)`.
 - `direction.html#fixe=cochon&nu=1` fige l'image pour une capture ; `oeil=`, `vise=`, `fov=` déplacent la caméra.

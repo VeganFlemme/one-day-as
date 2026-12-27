@@ -1,0 +1,24 @@
+[
+ {
+  "fichier": "voix.mp3",
+  "titre": "Annotated dataset for beehive sound recognition",
+  "source": "https://zenodo.org/records/1321278",
+  "licence": "CC BY 4.0",
+  "auteur": "Inês Nolasco et collègues",
+  "modification": "extrait, filtré, assemblé"
+ },
+ {
+  "fichier": "voix.mp3",
+  "titre": "Bee recorded individually, Anne",
+  "source": "https://freesound.org/s/584508/",
+  "licence": "CC0 1.0",
+  "auteur": "felix.blume",
+  "modification": "extrait, filtré, assemblé"
+ },
+ {
+  "fichier": "voix.json",
+  "titre": "Repères des sons",
+  "source": "projet",
+  "licence": "projet"
+ }
+]

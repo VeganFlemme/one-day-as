@@ -1,0 +1,27 @@
+{
+ "id": "vache",
+ "nom": "Vache laitière",
+ "nomScientifique": "Bos taurus",
+ "vision": {
+  "champDegres": 330,
+  "binoculaireDegres": 30,
+  "acuiteDecimale": 0.1,
+  "matriceCouleurs": [
+   [
+    0.2221,
+    0.7779,
+    0
+   ],
+   [
+    0.2221,
+    0.7779,
+    0
+   ],
+   [
+    -0.0436,
+    0.0436,
+    1
+   ]
+  ]
+ }
+}
