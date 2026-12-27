@@ -40,7 +40,7 @@ long = lisse(-.42, -.2, v[:, 1]) * (1 - lisse(.46, .6, v[:, 1]))
 bosse, rose = np.zeros(len(v)), np.zeros(len(v))
 for i, (x, y) in enumerate(rangs):
     d = np.hypot(v[:, 0] - x, (v[:, 1] - y) * .95); k = 1 + .22 * np.sin(i * 2.3)
-    bosse += .026 * k * np.exp(-(d / .047) ** 2) + .012 * np.exp(-(d / .016) ** 2)
+    bosse += .026 * k * np.exp(-(d / .047) ** 2) + .004 * np.exp(-(d / .02) ** 2)
     rose = np.maximum(rose, np.exp(-(d / .085) ** 2))
 nappe = .034 * (np.exp(-((v[:, 0] - .07) / .058) ** 2) + np.exp(-((v[:, 0] + .07) / .058) ** 2)) * long
 v += n * ((bosse + nappe) * dessous)[:, None]
@@ -56,8 +56,8 @@ for i, p in enumerate(v): kd.insert(p, i)
 kd.balance()
 b = bmesh.new(); b.from_mesh(corps.data)
 uv, dl, am, at = b.loops.layers.uv.active, b.verts.layers.deform.active, b.verts.layers.float['m'], b.verts.layers.float['t']; ai = b.verts.layers.float['id']
-profil = [(.0128, -.006), (.0098, .001), (.0080, .006), (.0074, .012), (.0076, .018), (.0070, .022), (.0048, .0248), (.0016, .0252)]
-N = 12
+profil = [(.0135, -.006), (.0112, .000), (.0100, .004), (.0097, .009), (.0100, .013), (.0092, .0162), (.0066, .0182), (.0024, .0188)]  # courtes, épaisses, bout arrondi
+N = 16
 for i, (x, y) in enumerate(rangs):
     c = min((j for _, j, d in kd.find_range((x, y, .33), .4) if (v[j, 0] - x) ** 2 + (v[j, 1] - y) ** 2 < .012 ** 2), key=lambda j: v[j, 2])
     b.verts.ensure_lookup_table(); ref = b.verts[c]; u0 = next(l[uv].uv.copy() for l in ref.link_loops)
@@ -68,7 +68,7 @@ for i, (x, y) in enumerate(rangs):
         for a_ in range(N):
             t = 2 * math.pi * a_ / N; w = b.verts.new(Vector(v[c]) + q @ Vector((r * math.cos(t) * k, r * math.sin(t) * k, h * k)))
             for g, val in ref[dl].items(): w[dl][g] = val
-            w[am] = 1; w[ai] = i + 1; w[at] = max(0, min(1, h / .02)); an.append(w)
+            w[am] = 1; w[ai] = i + 1; w[at] = max(0, min(1, h / .015)); an.append(w)
         anneaux.append(an)
     faces = [b.faces.new((A[j], A[(j + 1) % N], B[(j + 1) % N], B[j])) for A, B in zip(anneaux, anneaux[1:]) for j in range(N)] + [b.faces.new(anneaux[-1])]
     for f in faces:

@@ -17,11 +17,11 @@ export const PLACEMENT: Placement = { places: [
 ] };
 const LIBRE = 6; // la seule tétine libre
 export type Etape = 'ventre' | 'froid' | 'chemin' | 'mamelle' | 'tetee' | 'appel' | 'tete' | 'fin';
-const ROSE = 0xff5a72, OR = 0xffb469, MOI = 0x8fc7ff, NOUVEAU_NE: Corps = { oeil: 0.13, rayon: 0.045, foulee: 0.022, effortCoeur: [0.34, 0.06], frequenceCoeur: 62 }, RECUL = [0.155, 0.158, 0.012]; // du corps du petit derrière la caméra
+const ROSE = 0xff5a72, OR = 0xffb469, MOI = 0x8fc7ff, NOUVEAU_NE: Corps = { oeil: 0.13, rayon: 0.045, foulee: 0.022, effortCoeur: [0.34, 0.06], frequenceCoeur: 62 }, FACE = -1.5, BAISSE = -0.35, RECUL = [0.155, 0.158, 0.012]; // face à la tétine, tête baissée ; du corps du petit derrière la caméra
 
 export class Naitre extends Chapitre<Etape> {
   private moi: Petit; private guide: Petit; private groin: THREE.Vector3; private tetine: THREE.Vector3; private routeGuide: THREE.Vector3[]; private guideS = 0; private ici = new THREE.Vector3(); private regardFixe = 0;
-  private mereT = 2; private petitsT = 1; private succionT = 0; private gueuleT = 0; private appels = 0; private lait = 0; private pousse = 0; private efforts = 0; private debutEffort = 0; private derniereVoix = -9;
+  private mereT = 2; private petitsT = 1; private succionT = 0; private gueuleT = 0; private appels = 0; private lait = 0; private pousse = 0; private efforts = 0; private debutEffort = 0; private derniereVoix = -9; private coup = 0; private tendu = 0;
 
   constructor(private m: Maternite, r: Regard, sens: Sens, son: Son, cmd: Commandes, s: Sortie, tetines: { p: number[] }[]) {
     super('ventre', NOUVEAU_NE, m.obstacles(), r, sens, son, cmd, s); this.p.set(0.78, 0, -1.08); this.cap = -0.42; m.attention = m.effort = 0;
@@ -29,10 +29,10 @@ export class Naitre extends Chapitre<Etape> {
     this.routeGuide = chemin(this.libre, new THREE.Vector3(0.68, 0, -0.62), new THREE.Vector3(0.6, 0, 1.2), 0.05); r.paupieres = 1; r.flou = 0.4; r.versAnimal = true; r.animal = 1; son.ouvrir(170, 0.01); this.guider(0);
   }
   aller(e: Etape) {
-    this.r.paupieres = 0; this.r.fond.set(0, 0, 0); this.son.ouvrir(18000, 0.01); this.sens.forceOdeur = 0.5; const x: Partial<Record<Etape, [number, number, number]>> = { chemin: [0.78, -1.08, -0.42], mamelle: [0.64, -0.42, -0.6], tetee: [0.51, -0.09, -1.3], appel: [0.51, -0.09, -0.9], tete: [0.66, 0.2, -0.3] };
+    this.r.paupieres = 0; this.r.fond.set(0, 0, 0); this.son.ouvrir(18000, 0.01); this.sens.forceOdeur = 0.5; const x: Partial<Record<Etape, [number, number, number]>> = { chemin: [0.78, -1.08, -0.42], mamelle: [0.64, -0.42, -0.6], tetee: [0.51, -0.09, FACE], appel: [0.51, -0.09, FACE], tete: [0.66, 0.2, -0.3] };
     if (x[e]) { this.p.set(x[e]![0], 0, x[e]![1]); this.cap = x[e]![2]; } if (e !== 'froid' && e !== 'chemin') { this.guideS = 99; this.dejaFait('mere', 'yeux', 'poil'); this.s.bouton('yeux', true); } if (e === 'tete') this.appels = 2; this.passer(e);
   }
-  passer(e: Etape) { super.passer(e); if (e === 'tetee') { this.s.bouton('agir', true); this.s.bouton('voix', false); this.s.phrase(null); } if (e === 'appel') { this.s.bouton('agir', false); this.s.bouton('voix', true, true); } }
+  passer(e: Etape) { super.passer(e); if (e === 'tetee') { this.s.bouton('agir', true, true); this.s.bouton('voix', false); this.s.phrase('tete', 5); } if (e === 'appel') { this.s.bouton('agir', false); this.s.bouton('voix', true, true); } }
 
   // Ce corps-là, étape par étape.
   private tient() { return this.etape === 'tetee' || this.etape === 'appel'; } // la tétine en bouche
@@ -42,7 +42,7 @@ export class Naitre extends Chapitre<Etape> {
   protected vitesse() { return 0.08 + 0.05 * (this.etape === 'froid' || this.etape === 'chemin' ? S(this.p.z, -1.3, -0.2) : 1); } // il s'affermit en marchant
   protected balancement() { return 1.3 - S(this.p.z, -1.2, 0) * 0.7; }
   protected frisson() { return this.etape === 'froid' ? Math.sin(this.t * 31) * 0.004 * S(this.t, 0.5, 1.5) : 0; }
-  protected vaEtVient(k: number) { return this.etape === 'tetee' ? Math.sin(this.total * (this.lait > 0.6 ? 26 : 10)) * 0.0016 * k : 0; }
+  protected vaEtVient(k: number) { return this.etape === 'tetee' ? Math.sin(this.total * (this.lait > 0.6 ? 26 : 10)) * 0.0016 * k - this.coup * 0.016 * k : 0; } // chaque tétée pousse le groin contre elle
   protected hauteur() { return this.etape === 'froid' ? 0.055 + 0.075 * S(this.t, 1.5, 4.5) : this.tient() ? 0.128 : 0.13; }
   protected effort() { return super.effort() + (this.etape === 'froid' ? 0.5 : 0); }
   protected pouls(e: number): Pouls { return this.etape === 'ventre' ? { periode: 0.72, force: 0.85, eclat: 1, vibration: 22, souffle: false } : this.tient() ? { ...super.pouls(e), periode: 0.42, force: 0.1 } : super.pouls(e); } // dans le ventre, c'est le cœur de sa mère
@@ -61,7 +61,7 @@ export class Naitre extends Chapitre<Etape> {
     if (this.etape === 'appel') { const n = ++this.appels; this.plusTard(0.9, () => { this.mere(1.15, 'ta mère répond'); if (n >= 2) this.une('entendu', () => { this.s.phrase('entendu', 4); this.plusTard(2.6, () => { this.s.bouton('voix', true, false); this.passer('tete'); }); }); }); } else if (this.etape !== 'tetee') this.plusTard(1, () => this.mere(1, 'elle répond'));
   }
   private teter() {
-    if (this.etape === 'tetee') { this.lait += 0.05; this.succion(1.4); return; } if (this.etape !== 'mamelle' && this.etape !== 'chemin') return;
+    if (this.etape === 'tetee') { this.lait += 0.075; this.succion(1.8); this.coup = 1; this.r.chaleur = Math.min(0.9, this.r.chaleur + 0.2 + 0.2 * S(this.lait, 0.3, 0.7)); vibrer(18); this.sens.onde(this.tetine, ROSE, 0.8); this.s.sousTitre('tu tètes', 0); this.mereT = Math.min(this.mereT, 0.35); return; } // on le voit, on l'entend, et elle répond if (this.etape !== 'mamelle' && this.etape !== 'chemin') return;
     if (this.p.distanceTo(new THREE.Vector3(this.tetine.x, 0, this.tetine.z)) < 0.27) { this.ici.copy(this.p); this.regardFixe = 0; this.passer('tetee'); }
   }
   private succion(f: number) { this.son.souffle(null, 520, 1.2, 0.4 * f, 0.12, 1.7); this.touche = Math.max(this.touche, 0.12 * f); }
@@ -71,15 +71,17 @@ export class Naitre extends Chapitre<Etape> {
     this.guideS = Math.min(this.guideS + v * dt, L); let s = this.guideS, i = 1; while (i < R.length - 1 && s > R[i].distanceTo(R[i - 1])) s -= R[i].distanceTo(R[i - 1]), i++;
     const a = R[i - 1], b = R[i], g = this.guide; g.racine.position.lerpVectors(a, b, C(s / Math.max(1e-4, a.distanceTo(b)), 0, 1)); const fini = this.guideS >= L - 0.01, vers = fini ? Math.atan2(this.groin.x - g.racine.position.x, this.groin.z - g.racine.position.z) : Math.atan2(R[Math.min(i + 3, R.length - 1)].x - a.x, R[Math.min(i + 3, R.length - 1)].z - a.z); g.racine.rotation.y += angle(vers - g.racine.rotation.y) * (dt ? 1 - Math.exp(-dt * 5) : 1); g.pas = D(g.pas, v ? 1 : 0, 7, dt || 9); g.phase += v * dt * 5.2;
   }
-  protected autres(dt: number) { this.guider(dt); }
+  protected autres(dt: number) { this.guider(dt); this.tendu = D(this.tendu, this.tient() ? 1 : 0, 3.2, dt); } // à la mamelle, son groin vient sur la tétine
   protected decor(dt: number, k: number) { // truie : attention, gueule, effort contre les barres
     const m = this.m, att = this.etape === 'tete' || this.etape === 'fin' ? 1 : this.etape === 'appel' ? [0, 0.35, 0.8][Math.min(2, this.appels)] : 0; m.attention = D(m.attention, att, 1.6, dt); this.gueuleT -= dt; m.gueule = D(m.gueule, this.gueuleT > 0 ? 0.6 + 0.4 * Math.sin(this.total * 17) : 0, 14, dt); m.effort = this.pousse; m.maj(dt, k);
   }
   protected placer(dt: number) {
-    if (!this.tient()) return; const u = S((this.regardFixe += dt), 0, 1.4), q = this.v.set(this.tetine.x + 0.155, 0, this.tetine.z - 0.005); this.p.lerpVectors(this.ici.lengthSq() ? this.ici : q, q, u); if (this.etape === 'tetee' && this.sansRegarder() > 1.2) this.cap += angle(-0.98 - this.cap) * (1 - Math.exp(-dt * 2.2));
+    if (!this.tient()) return; const u = S((this.regardFixe += dt), 0, 1.4), q = this.v.set(this.tetine.x + 0.135, 0, this.tetine.z - 0.004); this.p.lerpVectors(this.ici.lengthSq() ? this.ici : q, q, u); this.coup = Math.max(0, this.coup - dt * 4);
+    if (this.etape === 'tetee' && (u < 1 || this.sansRegarder() > 1.2)) { const f = 1 - Math.exp(-dt * 2.6); this.cap += angle(FACE - this.cap) * f; this.tangage += (BAISSE - this.tangage) * f; }
+    if (u >= 1) this.cap = FACE + C(angle(this.cap - FACE), -0.75, 0.75); // la tétine en bouche, la tête ne tourne pas plus loin
   }
   protected monCorps(h: number) { // la tête suit le regard : le corps entier tourne, comme chez un nouveau-né
-    const g = this.moi.racine, c = this.cap, [x, y, z] = RECUL; g.rotation.set(0, c, 0); g.position.set(this.p.x - Math.sin(c) * x - Math.cos(c) * z, h - y + (this.calme ? 0 : Math.max(0, Math.sin(this.total * 2.1)) * Math.sin(this.total * 24) * 0.0012), this.p.z - Math.cos(c) * x + Math.sin(c) * z); this.moi.pas = this.marche * 0.8; this.moi.phase = this.pas / 9;
+    const g = this.moi.racine, c = this.cap - 0.28 * this.tendu, [x, y, z] = RECUL; g.rotation.set(0, c, 0); g.position.set(this.p.x - this.coup * 0.016 * (this.calme ? 0.25 : 1) - Math.sin(c) * x - Math.cos(c) * z, h - y + (this.calme ? 0 : Math.max(0, Math.sin(this.total * 2.1)) * Math.sin(this.total * 24) * 0.0012), this.p.z - Math.cos(c) * x + Math.sin(c) * z); this.moi.pas = this.marche * 0.8; this.moi.phase = this.pas / 9;
   }
 
   private petits(dt: number, groupe: string) { this.petitsT -= dt; if (this.petitsT > 0) return; this.petitsT = 0.5 + Math.random() * 1.6; const L = this.m.petits.filter((p) => p.pose === 'tete'), p = L[Math.floor(Math.random() * L.length)], q = p.racine.position.clone().setY(0.08); this.son.voix('porcelets', groupe, q, { gain: 1, hauteur: 1.05 }); this.sens.onde(q, ROSE, this.fermes ? 0.5 : 0.22); }

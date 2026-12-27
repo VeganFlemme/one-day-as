@@ -31,6 +31,10 @@
    "Les places sont prises.",
    "n-places"
   ],
+  "tete": [
+   "Tète. Le lait viendra.",
+   "n-lait"
+  ],
   "lait": [
    "Du lait.",
    "n-lait"
