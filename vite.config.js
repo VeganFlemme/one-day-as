@@ -5,5 +5,5 @@ const seule = { fichier: { outDir: 'dist-fichier' }, etude: { outDir: 'dist-etud
 export default defineConfig(({ mode }) => ({
   base: './',
   plugins: seule[mode] ? [viteSingleFile()] : [],
-  build: { outDir: 'dist', chunkSizeWarningLimit: 900, ...seule[mode] },
+  build: { outDir: 'dist', chunkSizeWarningLimit: 900, rollupOptions: { input: mode === 'production' ? ['index.html', 'prototype.html', 'direction.html'] : 'index.html' }, ...seule[mode] },
 }));
