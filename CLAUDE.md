@@ -2,7 +2,7 @@
 
 Répondre et écrire en français. Lire d'abord [docs/CAHIER_DES_CHARGES.md](docs/CAHIER_DES_CHARGES.md) : il fait foi. Ce fichier n'en est que le résumé. Nom public : « Dans sa peau » ; le dépôt reste `one-day-as`.
 
-**But** : un court-métrage interactif à la première personne, au casque, où l'on est l'animal du premier au dernier instant. La qualité de l'image et du son est la priorité.
+**But** : un film à la première personne, au casque, où l'on est l'animal du premier au dernier instant. **On vit et on ressent à sa place, on ne le contrôle pas** : l'histoire avance seule ; on tourne la tête et on peut fermer les yeux, rien d'autre. D'abord une version simple de tous les animaux, puis on affine. La qualité de l'image et du son est la priorité.
 
 1. **La journée la plus probable** pour l'espèce, l'âge et le pays, ni édulcorée ni exagérée. Sans statistique, prendre le cas le mieux documenté et le dire. L'ennui et l'attente en font partie.
 2. **Aucune affirmation sans source ouverte et lue.** Ne jamais inventer un chiffre, une citation ou une adresse. Sinon, écrire que la donnée n'a pas été trouvée.

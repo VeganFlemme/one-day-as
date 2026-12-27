@@ -1,60 +1,41 @@
-# Fabriquer un chapitre, pour n'importe quel animal
+# Fabriquer le film d'un animal
 
-Un chapitre décrit son histoire. Tout le reste est commun.
+On vit à la place de l'animal, on ne le contrôle pas. Le film avance tout seul, 70 à 90 secondes. On tourne la tête, rien d'autre. Les autres sens se dessinent **par-dessus** ce que l'animal voit, un à la fois.
 
-## Ce qui est déjà fait pour tous
-
-`src/engine/chapitre.ts` donne à chaque animal :
-
-- un cœur et un souffle toujours audibles, qui suivent l'effort ;
-- la tête qui tourne et la marche, qui dérive un peu vers l'odeur pour que personne ne se perde ;
-- la brume d'odeur, les sons qui se voient (onde, sous-titre, lueur au bord), le toucher ;
-- « Fermer les yeux » ;
-- une phrase à la fois, avec le temps de la lire ;
-- les mouvements réduits.
-
-`src/film.ts` donne les écrans, la pause, les réglages, la qualité automatique, les sources et les crédits.
-
-## Ce qu'une espèce apporte, dans `species/<espece>/`
+## Les fichiers, dans `species/<espece>/`
 
 | Fichier | Contenu |
 |---|---|
-| `species.json` | sa vision : couleurs, netteté, champ |
-| `claims.json` | ses faits, avec niveau et source |
-| `assets/` | modèles, sons, `licences.json` |
-| `chapitres/<nom>.json` | annonce, noms des gestes, phrases, fin, faits montrés |
-| `chapitres/<nom>.ts` | l'histoire |
-| `index.ts` | la fiche qui rassemble tout (`src/animal.ts` en donne la forme) |
+| `species.json` | `id`, `nom`, `nomScientifique`, `vision` : champ, acuité décimale (30 cycles par degré = 1), matrice de couleurs |
+| `claims.json` | ses faits, avec niveau et source ; les sources vont dans `sources/bibliographie.json` |
+| `assets/` | sons, images, modèles, `voix.json` (repères des sons) et `licences.json` (une entrée par fichier) |
+| `chapitres/film.json` | `titre`, `annonce`, `encore`, `phrases` (`clé: [texte, identifiant du fait]`), `fin` (2 phrases et le fait de la durée de vie), `faits` |
+| `chapitres/film.ts` | la scène (étend `Plateau`) et le scénario (rend un `Vecu`) |
+| `index.ts` | la fiche `Animal` ; elle s'ajoute à `species/index.ts` |
 
-La fiche s'ajoute à la liste `animaux` de `src/film.ts`. `index.html#animal=cochon&chapitre=naitre` ouvre un chapitre précis.
+## Le scénario (`src/engine/vecu.ts`)
 
-## Écrire l'histoire
+- `cles` : à l'instant `t`, l'œil est en `p` et regarde `vers`. Le mouvement entre deux clés est continu. Rester lent : un tour brusque donne la nausée, surtout plus tard avec un casque de réalité virtuelle.
+- `corps` : période du cœur et du souffle en secondes, `allure` (`pas`, `vol`, `nage`, `aucune`).
+- `moments` : ce qui arrive, à la seconde près. Outils de `f` : `phrase(clé, durée)`, `autresSens(0 à 1, durée)`, `onde(point, couleur, force, sous-titre)`, `odeur(points, force, couleur)`, `toucher(force)`, `ouvrirChamp(1 à 1,6, durée)`, `chaleur(k)`, `plusTard(s, ...)`, `sousTitre(texte)`.
+- `chaque(dt, t, f, k)` : à chaque image, ce qui bouge. `k` vaut 0,25 quand la personne a demandé moins de mouvement.
+- `sens.echo(1)` : l'onde ne laisse que des points de lumière (écholocalisation). `sens.allure(v)` : vitesse des ondes.
+- `son` : `voix(banque, groupe, point, {gain, hauteur})`, `boucle(banque, groupe, gain, point)`, `bourdon(fréquence, gain, point)`, `rumeur(fréquence, q, gain, point)`, `souffle`, `note`, `metal`, `ouvrir(fréquence, durée)` pour étouffer (sous l'eau).
 
-Étendre `Chapitre`. Sept choses à écrire :
+## Les formes (`src/scenes/atelier.ts`)
 
-| Méthode | Question |
-|---|---|
-| `scenario(dt)` | Que se passe-t-il à chaque étape ? |
-| `but()` | Où l'odeur mène-t-elle ? |
-| `source()` | D'où vient-elle ? |
-| `odeurVisible()` | Se voit-elle beaucoup, de 0 à 1 ? |
-| `agir()` | Que fait son corps : téter, fouiller, butiner ? |
-| `parler()` | Que se passe-t-il quand il appelle ? |
-| `aller(etape)` | Comment ouvrir directement une étape, pour les essais ? |
+`matiere` (peau, roche, bois, sans image), `corps` (sections le long de +z), `tube`, `bossuer`, `fondre`, `Foule` (des centaines de corps en un dessin), `jambes` et `main` (les humains), `particules`, `Plateau`.
 
-Les mesures du corps (hauteur de l'œil, rayon, foulée, cœur) sont données au départ. Le reste a une valeur par défaut, à remplacer seulement si ce corps le demande : `vitesse`, `hauteur`, `pouls`, `peutMarcher`, `regardLibre`, `decor`, `autres`.
+## Échelle
 
-`species/cochon/chapitres/naitre.ts` sert d'exemple.
+Construire à la taille de l'œil, pas en mètres réels : le corps de l'animal fait 0,3 à 1 unité, le décor tient dans 14 unités (`loin` pour davantage). Les ondes, l'odeur et le son spatial sont réglés pour cette échelle.
 
-## Règles d'écriture
+## Règles
 
-- Rien n'arrive jamais trop tard : si la personne ne fait rien, l'histoire l'appelle et attend.
-- On ne tourne jamais la tête contre sa volonté : vérifier `sansRegarder()`.
+- Première sensation en moins de 5 secondes. Une phrase courte à la fois, 6 à 9 en tout.
+- L'image se comprend en 3 secondes, en portrait comme en paysage : le sujet reste au centre.
+- Les humains : bottes, gants, mains, ombres. Pas de visage, pas de caricature. Pas de sang.
 - Chaque phrase renvoie à un fait de `claims.json`, sinon la compilation échoue.
+- Moins de 150 dessins et 300 000 triangles par image ; ombres d'une seule lampe.
 
-## Pas encore prévu
-
-- Voler, nager ou plonger : la marche se fait au sol.
-- Les briques propres à d'autres sens (ultraviolet, clics qui dessinent les formes, courants d'eau, organe qui explore), listées à la fin de [BIOLOGIE.md](BIOLOGIE.md).
-- Le choix entre plusieurs yeux à l'accueil.
-- Le modèle n'a servi qu'à un seul animal : le deuxième dira ce qu'il lui manque.
+« Naître » (cochon) est plus ancien : il utilise `src/engine/chapitre.ts`, un chapitre dont la marche suit l'odeur.

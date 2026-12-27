@@ -1,17 +1,16 @@
 import * as THREE from 'three';
 import type { Regard } from '../scenes/regard';
 import type { Sens } from '../scenes/sens';
-import type { Commandes, Geste } from './commandes';
+import type { Commandes } from './commandes';
 import { vibrer, type Son } from './son';
 import { chemin } from './chemin';
 
 // Ce que tous les chapitres ont en commun, quelle que soit l'espèce : un corps qui bat et respire, une tête qui tourne,
-// une marche qui dérive vers l'odeur, des sons qui se voient, les yeux qu'on ferme, une phrase à la fois.
+// une marche qui suit l'odeur toute seule, des sons qui se voient, les autres sens par-dessus la vue, une phrase à la fois.
 // Un chapitre décrit seulement son histoire et ce que son corps a de particulier. Voir docs/MODELE_CHAPITRE.md.
 
 export interface Sortie {
-  phrase(cle: string | null, duree?: number): void; sousTitre(texte: string, cote: number): void; bouton(b: 'agir' | 'voix' | 'yeux', visible: boolean, insister?: boolean): void;
-  yeux(fermes: boolean): void; aide(a: 'avancer' | null): void; bord(cote: number, force: number): void; fin(): void;
+  phrase(cle: string | null, duree?: number): void; sousTitre(texte: string, cote: number): void; bord(cote: number, force: number): void; fin(): void;
 }
 /** Ce que l'écran a besoin de savoir d'un décor. */
 export interface Decor { scene: THREE.Scene; hauteurEcran(h: number): void }
@@ -23,7 +22,7 @@ export const S = THREE.MathUtils.smoothstep, D = THREE.MathUtils.damp, C = THREE
 export const angle = (a: number) => Math.atan2(Math.sin(a), Math.cos(a));
 
 export abstract class Chapitre<E extends string = string> {
-  etape: E; t = 0; total = 0; p = new THREE.Vector3(); cap = 0; tangage = 0; calme = false; fermes = false;
+  etape: E; t = 0; total = 0; p = new THREE.Vector3(); cap = 0; tangage = 0; calme = false; /** Les autres sens par-dessus la vue, de 0 à 1. */ protected autresSens = 0;
   protected marche = 0; protected pas = 0; protected immobile = 0; protected touche = 0; protected roulis = 0; protected battre = 0; protected route: THREE.Vector3[] = []; protected routeT = 9; protected v = new THREE.Vector3();
   private coeurT = 0; private souffleT = 0; private dernierChoc = -9; private fait = new Set<string>(); private suite: { t: number; f: () => void }[] = []; private phraseT = -9;
 
@@ -38,8 +37,6 @@ export abstract class Chapitre<E extends string = string> {
   protected abstract but(): THREE.Vector3;
   protected abstract source(): THREE.Vector3;
   protected abstract odeurVisible(): number;
-  protected abstract agir(): void;
-  protected abstract parler(): void;
 
   // À remplacer seulement si le corps ou la scène le demande.
   protected regardLibre() { return true; }
@@ -58,16 +55,8 @@ export abstract class Chapitre<E extends string = string> {
   protected decor(_dt: number, _k: number) {}
   protected placer(_dt: number) {}
   protected monCorps(_h: number) {}
-  protected yeuxFermes() {}
-  protected fini() { return false; }
 
   passer(e: E) { this.etape = e; this.t = 0; this.immobile = 0; this.routeT = 9; }
-  geste(g: Geste) {
-    if (this.fini() || g === 'pause') return;
-    if (g === 'yeux') { if (this.r.paupieres > 0.9) return; this.fermes = !this.fermes; this.s.yeux(this.fermes); this.s.phrase(null); this.s.bouton('yeux', true, false); this.son.souffle(null, 260, 0.6, 0.12, 0.25, 0.6); vibrer(12); if (this.fermes) this.yeuxFermes(); }
-    if (g === 'voix') this.parler();
-    if (g === 'agir') this.agir();
-  }
 
   // Les outils de l'histoire.
   /** Ne fait la chose qu'une fois. */
@@ -86,8 +75,8 @@ export abstract class Chapitre<E extends string = string> {
 
   private marcher(dt: number, avant: number, cote: number) {
     const v = this.peutMarcher() ? Math.min(1, Math.hypot(avant, cote)) : 0, vitesse = this.vitesse(); this.marche = D(this.marche, v, 6, dt); if (this.marche < 0.02) return void (this.immobile += dt);
-    if (v) this.immobile = 0; const hesite = this.calme ? 1 : 0.8 + 0.3 * Math.sin(this.pas * 2); let c = this.cap + Math.atan2(-cote, avant || (cote ? 0 : 1)); if (v && avant > 0 && this.route.length > 2) { // il dérive un peu vers l'odeur : personne ne se perd
-      const q = this.route[Math.min(4, this.route.length - 1)], vers = angle(Math.atan2(q.x - this.p.x, q.z - this.p.z) - this.cap); if (Math.abs(vers) < 1.9) c += vers * 0.55; if (this.sansRegarder() > 0.35 || this.cmd.tactile) this.cap += C(vers, -1, 1) * dt * 1.5 * v;
+    if (v) this.immobile = 0; const hesite = this.calme ? 1 : 0.8 + 0.3 * Math.sin(this.pas * 2); let c = this.cap + Math.atan2(-cote, avant || (cote ? 0 : 1)); if (v && avant > 0 && this.route.length > 2) { // il suit l'odeur tout seul ; la tête reste libre
+      const q = this.route[Math.min(4, this.route.length - 1)], vers = angle(Math.atan2(q.x - this.p.x, q.z - this.p.z) - this.cap); c = this.cap + vers; if (this.sansRegarder() > 1.5) this.cap += C(vers, -1, 1) * dt * 1.5 * v;
     }
     const d = vitesse * hesite * this.marche * dt, x = Math.sin(c) * d, z = Math.cos(c) * d, r = this.corps.rayon, avantX = this.p.x, avantZ = this.p.z;
     if (this.libre(this.p.x + x, this.p.z + z, r)) { this.p.x += x; this.p.z += z; } else { let ok = false; for (const a of [0.5, -0.5, 1, -1, 1.45, -1.45]) { const u = Math.sin(c + a) * d, w = Math.cos(c + a) * d; if (this.libre(this.p.x + u, this.p.z + w, r)) { this.p.x += u; this.p.z += w; ok = true; break; } } if (!ok && !this.libre(this.p.x, this.p.z, r)) { this.p.x += x; this.p.z += z; } if (this.total - this.dernierChoc > 1.6) { this.dernierChoc = this.total; this.son.souffle(null, 190, 0.8, 0.3, 0.3, 0.7); this.touche = 0.7; vibrer(18); } }
@@ -101,18 +90,18 @@ export abstract class Chapitre<E extends string = string> {
   /** L'odeur dérive depuis sa source, le long du chemin libre. */
   private odeur(dt: number) {
     this.routeT += dt; if (this.routeT > 0.4) { this.routeT = 0; this.route = chemin(this.libre, this.p, this.but(), 0.05); const R = this.route.length > 1 ? this.route : [this.p, this.but()], n = (u: number) => R[Math.round(u * (R.length - 1))].clone().setY(0.09 + 0.03 * Math.sin(u * 7)); this.sens.odeur([this.source().clone(), n(0.8), n(0.6), n(0.4), n(0.2), n(0).setY(0.06)], this.sens.forceOdeur); }
-    this.sens.forceOdeur = D(this.sens.forceOdeur, this.odeurVisible() * (this.fermes ? 1.7 : 1), 2.5, dt);
+    this.sens.forceOdeur = D(this.sens.forceOdeur, this.odeurVisible() * (1 + 0.7 * this.r.autresSens), 2.5, dt);
   }
 
   maj(dt: number) {
     this.t += dt; this.total += dt; const r = this.r, k = this.calme ? 0.25 : 1, L = this.cmd.lire(), cam = r.camera; for (const b of this.suite.filter((x) => x.t <= this.total)) { this.suite.splice(this.suite.indexOf(b), 1); b.f(); }
     const rad = THREE.MathUtils.degToRad(cam.fov) / innerHeight; if (this.regardLibre()) { this.cap = this.cap - L.dx * rad * 1.05; this.tangage = C(this.tangage - L.dy * rad, -0.7, 0.75); }
-    this.battements(dt); this.scenario(dt); this.marcher(dt, this.cmd.avant, this.cmd.cote); this.autres(dt); this.odeur(dt); this.decor(dt, k); this.placer(dt);
+    this.battements(dt); this.scenario(dt); this.marcher(dt, 1, 0); this.autres(dt); this.odeur(dt); this.decor(dt, k); this.placer(dt);
     // Où sont mes yeux.
     this.roulis = D(this.roulis, this.calme ? 0 : Math.sin(this.pas) * 0.05 * this.marche * this.balancement() + this.frisson(), 12, dt); this.touche = Math.max(0, this.touche - dt * 1.8);
     const h = this.hauteur(), tr = this.calme ? 0 : this.touche * 0.006; cam.position.set(this.p.x + tr * Math.sin(this.total * 71) + this.vaEtVient(k), h + Math.abs(Math.sin(this.pas)) * 0.004 * this.marche * k + Math.sin(this.total * 2.4) * 0.0012 * k, this.p.z + tr * Math.cos(this.total * 63));
     cam.rotation.set(this.tangage + Math.sin(this.total * 0.6) * 0.005 * k, this.cap + Math.PI, this.roulis, 'YXZ'); this.monCorps(h);
-    this.sens.maj(dt, cam.position, cam, this.fermes ? 0.35 : 1); this.son.oreille(cam.position, new THREE.Vector3(0, 0, -1).applyQuaternion(cam.quaternion), new THREE.Vector3(0, 1, 0).applyQuaternion(cam.quaternion));
-    r.yeux = D(r.yeux, this.fermes ? 0 : 1, 5.5, dt); if (r.yeux < 0.004) r.yeux = 0; if (r.yeux > 0.996) r.yeux = 1; r.chaleur = D(r.chaleur, this.chaleur(), 1.5, dt);
+    this.sens.maj(dt, cam.position, cam, 1 - 0.5 * r.autresSens); this.son.oreille(cam.position, new THREE.Vector3(0, 0, -1).applyQuaternion(cam.quaternion), new THREE.Vector3(0, 1, 0).applyQuaternion(cam.quaternion));
+    r.autresSens = D(r.autresSens, this.autresSens, 1.6, dt); r.chaleur = D(r.chaleur, this.chaleur(), 1.5, dt);
   }
 }

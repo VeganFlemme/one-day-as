@@ -17,7 +17,7 @@ import { image, modele } from '../../src/engine/fichiers';
 import { Maternite, QUALITES } from '../../src/scenes/maternite';
 
 export const cochon: Animal = {
-  id: 'cochon', espece: espece as unknown as Animal['espece'], affirmations: affirmations as Animal['affirmations'], licences,
+  id: 'cochon', nom: 'Cochon', espece: espece as unknown as Animal['espece'], affirmations: affirmations as Animal['affirmations'], licences,
   voix: { banques: banques as unknown as Animal['voix']['banques'], adresses: { truie: voixTruie, porcelets: voixPorcelets } },
   chapitres: [recette({
     id: 'naitre', textes: naitre, exposition: 1.6,
