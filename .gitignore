@@ -2,3 +2,4 @@ node_modules
 dist
 dist-fichier
 dist-etude
+__pycache__
