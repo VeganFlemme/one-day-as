@@ -1,6 +1,6 @@
 import './direction.css';
 import * as THREE from 'three';
-import { GLTFLoader, type GLTF } from 'three/addons/loaders/GLTFLoader.js';
+import { image, modele } from '../engine/fichiers';
 import espece from '../../species/cochon/species.json';
 import tetines from '../../species/cochon/tetines.json';
 import truie from '../../species/cochon/assets/truie.glb?url';
@@ -13,13 +13,6 @@ import { Maternite, QUALITES, DORMEUR, PREMIER, reglerPose, type Fichiers } from
 import { Regard } from '../scenes/regard';
 
 // Étude de l'étape 1 : une image à regarder, en vue humaine puis en vue de cochon. Pas encore un chapitre.
-
-const octets = async (u: string) => { // une page seule contient ses fichiers : on les décode sans requête réseau
-  if (!u.startsWith('data:')) return (await fetch(u)).arrayBuffer();
-  const b = atob(u.slice(u.indexOf(',') + 1)), a = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) a[i] = b.charCodeAt(i); return a.buffer;
-};
-const charge = new GLTFLoader().register((p) => { p.textureLoader = new THREE.TextureLoader(p.options.manager); return { name: 'images' }; }), modele = async (u: string): Promise<GLTF> => charge.parseAsync(await octets(u), '');
-const image = (u: string) => new THREE.TextureLoader().loadAsync(u);
 
 const params = new URLSearchParams(location.hash.slice(1)), canvas = document.querySelector('canvas')!, bouton = document.querySelector<HTMLButtonElement>('#oeil')!, voile = document.querySelector<HTMLElement>('#voile')!;
 const mobile = params.has('mobile') || (matchMedia('(pointer: coarse)').matches && Math.min(screen.width, screen.height) < 820), calme = matchMedia('(prefers-reduced-motion: reduce)').matches;

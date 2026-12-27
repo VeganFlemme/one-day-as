@@ -48,15 +48,22 @@ function user(m: THREE.MeshStandardMaterial, sale: THREE.ColorRepresentation, fo
 let POSE_REGARD: [string, number, number, number][] = [['Bip001_Spine2_30', -0.06, -0.05, -0.08], ['neck_28', -0.32, -0.2, -0.4], ['head_27', 0.04, 0.85, -0.5]];
 export const reglerPose = (p: typeof POSE_REGARD) => { POSE_REGARD = p; };
 
+type Place = { pose: 'tete' | 'couche' | 'debout'; tetine?: number; x?: number; z?: number; y?: number; cap?: number; haut?: number; penche?: number; role?: 'guide' | 'moi' };
+/** Placement propre à un chapitre : qui est où, et d'où vient le corps du joueur. */
+export interface Placement { places: Place[] }
+export interface Petit { racine: THREE.Group; os: Record<string, THREE.Bone>; phase: number; pose: string; role?: string; tetine?: number; pas: number; maille: THREE.SkinnedMesh }
+
 export const DORMEUR = { cap: 4.0 }, PREMIER = { x: 0.46, z: 0.93, cap: -1.62 };
 
 export class Maternite {
-  scene = new THREE.Scene(); lampe: THREE.SpotLight; os: Record<string, THREE.Bone> = {}; petits: { racine: THREE.Object3D; os: Record<string, THREE.Bone>; phase: number; pose: string }[] = [];
+  scene = new THREE.Scene(); lampe: THREE.SpotLight; os: Record<string, THREE.Bone> = {}; petits: Petit[] = [];
   truie = new THREE.Group(); private repos = new Map<THREE.Bone, { p: THREE.Vector3; q: THREE.Quaternion }>(); private poussiere: THREE.Points; private cone: THREE.Mesh; private t = 0;
   /** 0 : tête posée ; 1 : elle se redresse et te regarde. */
   attention = 0;
+  /** Effort pour se retourner (0 à 1), et ouverture de la gueule quand elle grogne. */
+  effort = 0; gueule = 0;
 
-  constructor(f: Fichiers, q: Qualite, modeleLibre?: THREE.Object3D) {
+  constructor(f: Fichiers, q: Qualite, modeleLibre?: THREE.Object3D, placement?: Placement) {
     const s = this.scene; s.background = new THREE.Color(0x060506); s.fog = new THREE.FogExp2(0x120c0a, 0.27);
     this.decor(f);
     const base = this.maille(f.truie).material as THREE.MeshStandardMaterial;
@@ -69,7 +76,7 @@ export class Maternite {
     if (q.voisine) { // une autre mère, dans l'ombre de la case d'en face
       const { g, m } = this.cloner(f.truie); m.material = matierePeau(base, { sale: 0.8, echelle: 1.035, graine: 5 }); m.frustumCulled = false; g.position.set(-0.85, 0, 3.1); s.add(g);
     }
-    this.placerPetits(f, base, q, !!modeleLibre);
+    this.placerPetits(f, base, q, !!modeleLibre, placement?.places);
 
     // Lumière : une lampe chauffante, et presque rien d'autre.
     const L = (this.lampe = new THREE.SpotLight(0xffc09c, 8.5, 4.5, 0.98, 0.75, 1.7)); L.position.set(0.86, 0.98, 0.62); L.target.position.set(0.3, 0.05, 0.0);
@@ -132,14 +139,14 @@ export class Maternite {
   }
 
   /** Les frères et sœurs à la mamelle, plus un qui dort sous la lampe. */
-  private placerPetits(f: Fichiers, base: THREE.MeshStandardMaterial, q: Qualite, sansTruie: boolean) {
-    const places: { pose: 'tete' | 'couche' | 'debout'; tetine?: number; x?: number; z?: number; y?: number; cap?: number; haut?: number; penche?: number }[] = [
+  private placerPetits(f: Fichiers, base: THREE.MeshStandardMaterial, q: Qualite, sansTruie: boolean, choix?: Place[]) {
+    const places: Place[] = choix ?? [
       { pose: 'debout', x: PREMIER.x, z: PREMIER.z, cap: PREMIER.cap }, // il va vers le groin de sa mère
       { pose: 'tete', tetine: 0, cap: -0.25 }, { pose: 'tete', tetine: 2, cap: 0.12 }, { pose: 'tete', tetine: 4, cap: -0.1 }, { pose: 'couche', x: 0.63, z: 0.63, y: 0.012, cap: DORMEUR.cap },
       { pose: 'tete', tetine: 12, cap: 0.3 }, { pose: 'tete', tetine: 8, cap: 0.08 }, { pose: 'couche', x: 0.74, z: 0.86, y: 0.012, cap: DORMEUR.cap + 0.35 }, { pose: 'tete', tetine: 14, cap: -0.05 },
     ];
     let mats = 0;
-    for (const p of places.slice(0, q.petits)) {
+    for (const p of choix ? places : places.slice(0, q.petits)) {
       if (sansTruie && p.tetine !== undefined) continue;
       const src = f[p.pose], racine = new THREE.Group(), clone = this.cloner(src), m = clone.m; m.material = matierePeau(base, { rose: 0.8, sale: 0.25, clair: 0.62 + ((mats * 29) % 11) / 60, graine: mats++ * 3.1, echelle: 0.17 }); m.castShadow = m.receiveShadow = true; m.frustumCulled = false;
       racine.add(clone.g); this.scene.add(racine); if (p.pose !== 'couche') this.contact(racine); const k = 0.94 + ((mats * 37) % 13) / 100; racine.scale.setScalar(k);
@@ -147,8 +154,8 @@ export class Maternite {
         const t = f.tetines[p.tetine]; racine.rotation.set(-(p.haut ?? 0), -Math.PI / 2 + (p.cap ?? 0), 0, 'YXZ'); racine.updateMatrixWorld(true);
         const bouche = new THREE.Vector3(0, 0.083, 0.168).multiplyScalar(k).applyQuaternion(racine.quaternion); racine.position.set(t.p[0] - bouche.x, Math.max(t.p[1] - bouche.y, p.haut ? 0 : -0.004), t.p[2] - bouche.z); if (!p.haut) racine.position.y = Math.min(racine.position.y, 0.012);
       } else { racine.position.set(p.x!, p.y ?? 0, p.z!); racine.rotation.set(p.pose === 'debout' ? 0.026 : 0, p.cap ?? 0, 0, 'YXZ'); }
-      if (q.soiesPetits) soies(m, q.soiesPetits, 0.0045, 0.00009, 0xf6e6d6, 0.17);
-      const os: Record<string, THREE.Bone> = {}; m.skeleton.bones.forEach((b) => { os[b.name] = b; this.repos.set(b, { p: b.position.clone(), q: b.quaternion.clone() }); }); this.petits.push({ racine, os, phase: mats * 1.7, pose: p.pose });
+      if (q.soiesPetits && p.role !== 'moi') soies(m, q.soiesPetits, 0.0045, 0.00009, 0xf6e6d6, 0.17);
+      const os: Record<string, THREE.Bone> = {}; m.skeleton.bones.forEach((b) => { os[b.name] = b; this.repos.set(b, { p: b.position.clone(), q: b.quaternion.clone() }); }); this.petits.push({ racine, os, phase: mats * 1.7, pose: p.pose, role: p.role, tetine: p.tetine, pas: 0, maille: m });
     }
   }
   /** Ombre de contact sous un petit : sans elle, il semble flotter. */
@@ -190,10 +197,39 @@ export class Maternite {
     this.truie.updateMatrixWorld(true);
     const v = o('Belly_31'); if (v) { v.position.addScalar(souffle * 0.0035 * mouvement); }
     const A = THREE.MathUtils.smoothstep(this.attention, 0, 1); if (A > 0) { for (const [n, rx, ry, rz] of POSE_REGARD) { this.tourner(o(n), Z, rz * A); this.tourner(o(n), X, rx * A); this.tourner(o(n), Y, ry * A); } }
+    if (this.gueule > 0.01) this.tourner(o('Jaw_14'), new THREE.Vector3(0.5, 0, 0.2).normalize(), 0.12 * this.gueule);
+    if (this.effort > 0.001) { // elle pousse contre les barres : le dos se soulève, la tête cherche, puis tout retombe
+      const e = this.effort, tr = Math.sin(t * 23) * 0.012 * e * mouvement; this.tourner(o('Bip001_Spine_33') ?? o('Bip001_Spine1_32'), Z, 0.1 * e + tr); this.tourner(o('Bip001_Spine1_32'), Z, 0.12 * e); this.tourner(o('neck_28'), Y, 0.22 * e + tr * 2); this.tourner(o('head_27'), Y, 0.16 * e); this.tourner(o('Bip001_L_UpperArm_4'), Z, -0.3 * e + tr * 3);
+    }
     this.tourner(o('Ear_L_Bone001_24'), X, Math.max(0, Math.sin(t * 0.9)) ** 12 * 0.25 * mouvement);
-    for (const p of this.petits) { p.racine.updateMatrixWorld(true); if (p.pose === 'tete') { const n = p.os['neck_28']; this.tourner(n, X, Math.sin(t * 7 + p.phase) * 0.025 * mouvement); this.tourner(n, Y, Math.sin(t * 1.1 + p.phase) * 0.03 * mouvement); } }
+    for (const p of this.petits) { p.racine.updateMatrixWorld(true); if (p.pas > 0.01) { // marche : les pattes opposées avancent ensemble
+        const c = new THREE.Vector3(1, 0, 0).applyQuaternion(p.racine.quaternion), k = p.phase * 9, a = 0.42 * p.pas; const s1 = Math.sin(k), s2 = Math.sin(k + Math.PI);
+        this.tourner(p.os['Bip001_L_UpperArm_4'], c, a * s1); this.tourner(p.os['Bip001_R_UpperArm_9'], c, a * s2); this.tourner(p.os['Bip001_L_Thigh_38'], c, a * s2); this.tourner(p.os['Bip001_R_Thigh_43'], c, a * s1);
+        this.tourner(p.os['Bip001_L_Forearm_3'], c, -a * 0.7 * Math.max(0, Math.cos(k))); this.tourner(p.os['Bip001_R_Forearm_8'], c, -a * 0.7 * Math.max(0, Math.cos(k + Math.PI)));
+      }
+      if (p.pose === 'couche') { const n = p.os['Belly_31']; if (n) n.position.addScalar(Math.sin(t * 2.6 + p.phase) * 0.012 * mouvement); }
+      if (p.pose === 'tete') { const n = p.os['neck_28']; this.tourner(n, X, Math.sin(t * 7 + p.phase) * 0.025 * mouvement); this.tourner(n, Y, Math.sin(t * 1.1 + p.phase) * 0.03 * mouvement); } }
     this.lampe.intensity = 8.5 * (1 + 0.012 * Math.sin(t * 13) * mouvement);
     (this.cone.material as THREE.ShaderMaterial).uniforms.t.value = t; (this.poussiere.material as THREE.ShaderMaterial).uniforms.t.value = t * mouvement;
   }
   hauteurEcran(h: number) { (this.poussiere.material as THREE.ShaderMaterial).uniforms.h.value = h; }
+
+  /** Où l'on peut marcher : hauteur libre au-dessus du sol, relevée une fois sur les corps au repos. Cases de 2 cm. */
+  obstacles(sauf?: Petit) {
+    const N = 92, M = 132, g = new Uint8Array(N * M), v = new THREE.Vector3(); this.scene.updateMatrixWorld(true);
+    const marquer = (m: THREE.SkinnedMesh, plafond: number, pas: number) => { m.skeleton.update(); const P = m.geometry.attributes.position; for (let i = 0; i < P.count; i += pas) { m.getVertexPosition(i, v); v.applyMatrix4(m.matrixWorld); if (v.y > plafond) continue; const a = Math.floor((v.x + 0.97) / 0.02), b = Math.floor((v.z + 1.27) / 0.02); if (a >= 0 && b >= 0 && a < N && b < M) g[b * N + a] = 1; } };
+    this.truie.traverse((o) => { if (o instanceof THREE.SkinnedMesh && !o.userData.soies) marquer(o, 0.17, 1); });
+    for (const p of this.petits) if (p !== sauf && !p.role) marquer(p.maille, 0.2, 2);
+    return (x: number, z: number, r: number) => { // vrai si un disque de rayon r passe
+      if (x < -0.95 + r || x > 0.85 - r || z < -1.25 + r || z > 1.32 - r) return false;
+      for (let b = Math.floor((z - r + 1.27) / 0.02); b <= (z + r + 1.27) / 0.02; b++) for (let a = Math.floor((x - r + 0.97) / 0.02); a <= (x + r + 0.97) / 0.02; a++) { if (a < 0 || b < 0 || a >= N || b >= M || !g[b * N + a]) continue; const dx = a * 0.02 - 0.96 - x, dz = b * 0.02 - 1.26 - z; if (dx * dx + dz * dz < r * r) return false; }
+      return true;
+    };
+  }
+
+  /** Bout du groin quand elle tourne la tête vers ses petits, relevé sur le maillage. */
+  groin() {
+    const a = this.attention, v = new THREE.Vector3(), g = new THREE.Vector3(-9, 0, 0); this.attention = 1; this.maj(0); this.scene.updateMatrixWorld(true);
+    this.truie.traverse((o) => { if (!(o instanceof THREE.SkinnedMesh) || o.userData.soies) return; o.skeleton.update(); const P = o.geometry.attributes.position; for (let i = 0; i < P.count; i++) { o.getVertexPosition(i, v); v.applyMatrix4(o.matrixWorld); if (v.z > 0.78 && v.y > 0.08 && v.y < 0.5 && v.x > g.x) g.copy(v); } }); this.attention = a; this.maj(0); return g;
+  }
 }

@@ -21,7 +21,7 @@ Répondre et écrire en français. Lire d'abord [docs/CAHIER_DES_CHARGES.md](doc
 
 ## État
 
-Étape 0 faite. Étape 1, direction visuelle : `direction.html`, à valider avant l'étape 2 (chapitre « Naître »). `index.html` reste l'ancien prototype. Espèces suivantes : [docs/ESPECES.md](docs/ESPECES.md).
+Étapes 0 et 1 faites. Étape 2, chapitre « Naître » : `index.html`, à valider avant l'étape 3 (tests). Avant l'étape 4, en tirer un modèle de chapitre commun à toutes les espèces. `prototype.html` est l'ancien prototype, `direction.html` l'étude de l'étape 1. Espèces suivantes : [docs/ESPECES.md](docs/ESPECES.md).
 
 ## Commandes
 
@@ -37,7 +37,10 @@ Répondre et écrire en français. Lire d'abord [docs/CAHIER_DES_CHARGES.md](doc
 
 - `src/engine/` et `src/senses/` ne nomment aucune espèce ; tout ce qui est propre à l'une d'elles est dans `species/<espece>/`.
 - `src/scenes/` : décor et animaux de la case (`maternite.ts`), peau et soies (`peau.ts`), yeux humains ou de cochon (`regard.ts`).
+- `src/film.ts` : écrans, réglages, boucle. `src/chapitres/naitre.ts` : l'histoire, étape par étape. `src/scenes/sens.ts` : ondes, odeur, toucher.
+- `species/cochon/chapitres/naitre.json` : phrases et faits du chapitre, chacun lié à `claims.json`.
+- `index.html#essai&etape=tetee` ouvre une étape sans l'animer : `essai.avancerDe(dt)`, puis `essai.dessiner(dt)`.
 - `direction.html#fixe=cochon&nu=1` fige l'image pour une capture ; `oeil=`, `vise=`, `fov=` déplacent la caméra.
 - Un nouveau fait affiché va dans `claims.json`, sa référence dans `sources/bibliographie.json`.
-- L'adresse terminée par `#essai` expose `window.essai` ; `jeu().avancerDe(dt)` et `dessiner(dt)` permettent de tester image par image.
+- `prototype.html#essai` expose `window.essai` ; `jeu().avancerDe(dt)` et `dessiner(dt)` permettent de tester image par image.
 - Pas de multi-échantillonnage sur la cible cubique : three.js ne le gère pas.

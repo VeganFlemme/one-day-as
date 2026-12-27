@@ -1,18 +1,156 @@
 {
-  "chaire-bea": { "titre": "Impacts de différents types de sols sur le bien-être et le comportement des porcs", "auteur": "Chaire bien-être animal, VetAgro Sup", "annee": "en ligne, consulté en 2026", "url": "https://chaire-bea.vetagro-sup.fr/impacts-differents-types-de-sols-sur-le-bien-etre-et-le-comportement-des-porcs/", "lu": "page complète" },
-  "omalley-2021": { "titre": "Time budgets of group-housed pigs in relation to social aggression and production", "auteur": "O'Malley et al., Journal of Animal Science", "annee": "2021", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8139314", "lu": "texte complet, passages utiles" },
-  "bus-2023": { "titre": "Circadian rhythms and diurnal patterns in the feed intake behaviour of growing-finishing pigs", "auteur": "Bus et al., Scientific Reports", "annee": "2023", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10519948/", "lu": "texte complet, passages utiles" },
-  "queue-2018": { "titre": "Phasing out pig tail docking in the EU", "auteur": "De Briyne et al., Porcine Health Management", "annee": "2018", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6238401", "lu": "texte complet, passages utiles" },
-  "arrete-2003": { "titre": "Arrêté du 16 janvier 2003 établissant les normes minimales relatives à la protection des porcs", "auteur": "Ministère de l'agriculture (copie OABA, version de 2017)", "annee": "2003", "url": "https://oaba.fr/PDF/arrete_16_janvier_2003.pdf", "lu": "texte complet de cette copie ; Légifrance n'était pas accessible pour comparer" },
-  "pig333": { "titre": "Pig vision and management/handling", "auteur": "pig333, copie hébergée par l'université de Wageningen", "annee": "non indiquée", "url": "https://edepot.wur.nl/537964", "lu": "page complète ; article technique, étude d'origine non citée" },
-  "cones-1989": { "titre": "Spectral sensitivity of cones in an ungulate", "auteur": "Visual Neuroscience", "annee": "1989", "url": "https://doi.org/10.1017/s0952523800011949", "lu": "résumé" },
-  "acuite-2008": { "titre": "Pig's visual acuity put to the test (étude de Zonderland et al., Applied Animal Behaviour Science)", "auteur": "Pig Progress", "annee": "2007", "url": "https://www.pigprogress.net/Home/General/2007/7/Pigs-visual-acuity-put-to-the-test-PP000729W/", "lu": "compte rendu de l'étude ; article d'origine payant" },
-  "son-2023": { "titre": "The Role of Sound in Livestock Farming: Selected Aspects", "auteur": "Animals (revue qui cite Heffner et Heffner, 1990)", "annee": "2023", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10376870/", "lu": "texte complet, passages utiles" },
-  "odorat-2012": { "titre": "The complete swine olfactory subgenome", "auteur": "Nguyen et al., BMC Genomics", "annee": "2012", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3499278/", "lu": "texte complet, passages utiles" },
-  "efsa-2022": { "titre": "Welfare of pigs on farm", "auteur": "EFSA, groupe AHAW", "annee": "2022", "url": "https://doi.org/10.2903/j.efsa.2022.7421", "lu": "texte complet, passages utiles" },
-  "gaz-1995": { "titre": "Results of multi-gas analysis in the raising of fattening swine in composted stalls or on slatted floors", "auteur": "Müller et Hoy, Deutsche tierärztliche Wochenschrift", "annee": "1995", "url": "https://pubmed.ncbi.nlm.nih.gov/8647005/", "lu": "résumé" },
-  "briefer-2022": { "titre": "Classification of pig calls produced from birth to slaughter according to their emotional valence and context of production", "auteur": "Briefer et al., Scientific Reports", "annee": "2022", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8901661/", "lu": "texte complet, passages utiles" },
-  "reussir-2020": { "titre": "Une case maternité truie liberté aux enjeux multiples", "auteur": "Valérie Courboulay (Ifip), Réussir Porc", "annee": "2020", "url": "https://www.reussir.fr/porc/une-case-maternite-truie-liberte-aux-enjeux-multiples", "lu": "page complète" },
-  "cheon-2022": { "titre": "Effect of alternative farrowing pens with temporary crating on the performance of lactating sows and their litters", "auteur": "Cheon et al., Journal of Animal Science and Technology", "annee": "2022", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9184708/", "lu": "texte complet, passages utiles" },
-  "vandepol-2021": { "titre": "Effect of farrowing pen size on pre-weaning performance of piglets", "auteur": "Vande Pol et al., Translational Animal Science", "annee": "2021", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8364435/", "lu": "texte complet, passages utiles" }
+  "chaire-bea": {
+    "titre": "Impacts de différents types de sols sur le bien-être et le comportement des porcs",
+    "auteur": "Chaire bien-être animal, VetAgro Sup",
+    "annee": "en ligne, consulté en 2026",
+    "url": "https://chaire-bea.vetagro-sup.fr/impacts-differents-types-de-sols-sur-le-bien-etre-et-le-comportement-des-porcs/",
+    "lu": "page complète"
+  },
+  "omalley-2021": {
+    "titre": "Time budgets of group-housed pigs in relation to social aggression and production",
+    "auteur": "O'Malley et al., Journal of Animal Science",
+    "annee": "2021",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8139314",
+    "lu": "texte complet, passages utiles"
+  },
+  "bus-2023": {
+    "titre": "Circadian rhythms and diurnal patterns in the feed intake behaviour of growing-finishing pigs",
+    "auteur": "Bus et al., Scientific Reports",
+    "annee": "2023",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10519948/",
+    "lu": "texte complet, passages utiles"
+  },
+  "queue-2018": {
+    "titre": "Phasing out pig tail docking in the EU",
+    "auteur": "De Briyne et al., Porcine Health Management",
+    "annee": "2018",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6238401",
+    "lu": "texte complet, passages utiles"
+  },
+  "arrete-2003": {
+    "titre": "Arrêté du 16 janvier 2003 établissant les normes minimales relatives à la protection des porcs",
+    "auteur": "Ministère de l'agriculture (copie OABA, version de 2017)",
+    "annee": "2003",
+    "url": "https://oaba.fr/PDF/arrete_16_janvier_2003.pdf",
+    "lu": "texte complet de cette copie ; Légifrance n'était pas accessible pour comparer"
+  },
+  "pig333": {
+    "titre": "Pig vision and management/handling",
+    "auteur": "pig333, copie hébergée par l'université de Wageningen",
+    "annee": "non indiquée",
+    "url": "https://edepot.wur.nl/537964",
+    "lu": "page complète ; article technique, étude d'origine non citée"
+  },
+  "cones-1989": {
+    "titre": "Spectral sensitivity of cones in an ungulate",
+    "auteur": "Visual Neuroscience",
+    "annee": "1989",
+    "url": "https://doi.org/10.1017/s0952523800011949",
+    "lu": "résumé"
+  },
+  "acuite-2008": {
+    "titre": "Pig's visual acuity put to the test (étude de Zonderland et al., Applied Animal Behaviour Science)",
+    "auteur": "Pig Progress",
+    "annee": "2007",
+    "url": "https://www.pigprogress.net/Home/General/2007/7/Pigs-visual-acuity-put-to-the-test-PP000729W/",
+    "lu": "compte rendu de l'étude ; article d'origine payant"
+  },
+  "son-2023": {
+    "titre": "The Role of Sound in Livestock Farming: Selected Aspects",
+    "auteur": "Animals (revue qui cite Heffner et Heffner, 1990)",
+    "annee": "2023",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10376870/",
+    "lu": "texte complet, passages utiles"
+  },
+  "odorat-2012": {
+    "titre": "The complete swine olfactory subgenome",
+    "auteur": "Nguyen et al., BMC Genomics",
+    "annee": "2012",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3499278/",
+    "lu": "texte complet, passages utiles"
+  },
+  "efsa-2022": {
+    "titre": "Welfare of pigs on farm",
+    "auteur": "EFSA, groupe AHAW",
+    "annee": "2022",
+    "url": "https://doi.org/10.2903/j.efsa.2022.7421",
+    "lu": "texte complet, passages utiles"
+  },
+  "gaz-1995": {
+    "titre": "Results of multi-gas analysis in the raising of fattening swine in composted stalls or on slatted floors",
+    "auteur": "Müller et Hoy, Deutsche tierärztliche Wochenschrift",
+    "annee": "1995",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/8647005/",
+    "lu": "résumé"
+  },
+  "briefer-2022": {
+    "titre": "Classification of pig calls produced from birth to slaughter according to their emotional valence and context of production",
+    "auteur": "Briefer et al., Scientific Reports",
+    "annee": "2022",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8901661/",
+    "lu": "texte complet, passages utiles"
+  },
+  "reussir-2020": {
+    "titre": "Une case maternité truie liberté aux enjeux multiples",
+    "auteur": "Valérie Courboulay (Ifip), Réussir Porc",
+    "annee": "2020",
+    "url": "https://www.reussir.fr/porc/une-case-maternite-truie-liberte-aux-enjeux-multiples",
+    "lu": "page complète"
+  },
+  "cheon-2022": {
+    "titre": "Effect of alternative farrowing pens with temporary crating on the performance of lactating sows and their litters",
+    "auteur": "Cheon et al., Journal of Animal Science and Technology",
+    "annee": "2022",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9184708/",
+    "lu": "texte complet, passages utiles"
+  },
+  "vandepol-2021": {
+    "titre": "Effect of farrowing pen size on pre-weaning performance of piglets",
+    "auteur": "Vande Pol et al., Translational Animal Science",
+    "annee": "2021",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8364435/",
+    "lu": "texte complet, passages utiles"
+  },
+  "orgeur-2002": {
+    "titre": "La relation mère-jeune chez les porcins : de la naissance au sevrage",
+    "auteur": "P. Orgeur et coll., INRA Productions Animales",
+    "annee": "2002",
+    "url": "https://hal.inrae.fr/hal-02682787",
+    "lu": "texte complet, passages cités"
+  },
+  "cnr-bea-2024": {
+    "titre": "Avis du CNR BEA sur les implications de l’avis EFSA au sujet du bien-être des porcs pour les élevages en France",
+    "auteur": "L. Kremer et coll., Centre national de référence pour le bien-être animal",
+    "annee": "2024",
+    "url": "https://hal.inrae.fr/hal-04717433",
+    "lu": "texte complet, passages cités"
+  },
+  "parfet-1991": {
+    "titre": "Attraction of newborn piglets to auditory, visual, olfactory and tactile stimuli",
+    "auteur": "K. A. R. Parfet et H. W. Gonyou, Journal of Animal Science",
+    "annee": "1991",
+    "url": "https://doi.org/10.2527/1991.691125x",
+    "lu": "résumé"
+  },
+  "portele-2019": {
+    "titre": "Sow-Piglet Nose Contacts in Free-Farrowing Pens",
+    "auteur": "K. Portele et coll., Animals",
+    "annee": "2019",
+    "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6720435/",
+    "lu": "texte complet, passages cités"
+  },
+  "weary-1996": {
+    "titre": "Sows show stronger responses to isolation calls of piglets associated with greater levels of piglet need",
+    "auteur": "D. M. Weary et coll., Animal Behaviour",
+    "annee": "1996",
+    "url": "https://agris.fao.org/search/en/records/65df0ad60f3e94b9e5d4510f",
+    "lu": "résumé"
+  },
+  "andersen-2016": {
+    "titre": "Effect of radiant heat at the birth site in farrowing crates on hypothermia and behaviour in neonatal piglets",
+    "auteur": "H. M.-L. Andersen et L. J. Pedersen, Animal",
+    "annee": "2016",
+    "url": "https://doi.org/10.1017/s1751731115001913",
+    "lu": "résumé"
+  }
 }

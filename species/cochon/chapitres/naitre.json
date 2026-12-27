@@ -1,0 +1,71 @@
+{
+ "titre": "Naître",
+ "phrases": {
+  "chaleur": [
+   "Il fait chaud.",
+   "n-chaleur"
+  ],
+  "froid": [
+   "L’air est froid.",
+   "n-froid"
+  ],
+  "odeur": [
+   "Cette odeur t’attire.",
+   "n-odeur"
+  ],
+  "yeux": [
+   "Ferme les yeux.",
+   "n-yeux"
+  ],
+  "poil": [
+   "Suis le sens du poil.",
+   "n-poil"
+  ],
+  "places": [
+   "Les places sont prises.",
+   "n-places"
+  ],
+  "lait": [
+   "Du lait.",
+   "n-lait"
+  ],
+  "appel": [
+   "Appelle.",
+   "n-voix"
+  ],
+  "entendu": [
+   "Elle t’a entendu.",
+   "n-voix"
+  ],
+  "tourner": [
+   "Elle essaie de se tourner.",
+   "n-voix"
+  ],
+  "barreaux": [
+   "Les barreaux l’arrêtent.",
+   "n-barreaux"
+  ]
+ },
+ "fin": [
+  "Toi, tu peux sortir.",
+  "Elle, dans trois à quatre semaines.",
+  "n-duree"
+ ],
+ "faits": [
+  "n-barreaux",
+  "n-majorite",
+  "n-duree",
+  "n-voix",
+  "n-groin",
+  "n-odeur",
+  "n-penombre",
+  "n-poil",
+  "n-froid",
+  "n-trajet",
+  "n-places",
+  "n-lait",
+  "n-chaleur",
+  "n-image",
+  "n-yeux"
+ ]
+}

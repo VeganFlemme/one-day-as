@@ -31,13 +31,30 @@
 
 ## Ce qui est choisi ou simplifié
 - Forme exacte des barreaux, auge, cloisons, autres cases, couleurs : composées pour l'image.
-- La truie qui redresse la tête vers ses petits et le porcelet qui tend le museau vers elle : imaginé, à sourcer avant l'étape 2.
+- La truie qui redresse la tête vers ses petits et le porcelet qui tend le museau vers elle : la réponse de la mère à un appel est sourcée à l'étape 2 (`weary-1996`), la pose exacte reste imaginée.
 - Vue du porcelet : couleurs et netteté mesurées chez des porcs plus âgés. Un nouveau-né voit sans doute autrement ; donnée non trouvée. Adaptation à la couleur de la lampe et renforcement des contours : réglés à l'œil, sans détail plus fin que l'acuité mesurée.
 - Défauts visibles : onglon avant encore mou, léger air de sourire, poils un peu épais de près.
 - L'éclairage est plus sombre et plus contrasté que dans un bâtiment en journée.
 
 ## Non trouvé
-- Part des truies françaises en cage pendant la mise bas.
+- Part exacte des truies françaises en cage pendant la mise bas : seulement « la majorité des élevages », dire d'experts (`cnr-bea-2024`).
 
 ## Non testé
 - Vrais téléphones et ordinateurs : fluidité et temps de chargement. Seulement un navigateur sans carte graphique.
+
+# Chapitre « Naître » (étape 2)
+
+## Ce qui est corrigé par rapport au scénario
+- « Une lumière » n'attire pas le nouveau-né : il préfère la pénombre (`parfet-1991`). C'est l'odeur, la voix et le toucher qui guident.
+- Mère et petit ne se reconnaissent qu'en un à deux jours (`orgeur-2002`) : la phrase est « Cette odeur t'attire », pas « c'est elle ».
+
+## Ce qui est choisi ou simplifié
+- Le temps est comprimé : dix à trente-cinq minutes en vrai pour trouver une tétine.
+- La tétée montrée est celle des jours suivants, avec grognements qui accélèrent puis lait. Les premières heures, le lait vient presque sans attendre.
+- L'image est environ deux fois plus nette que l'acuité mesurée, pour rester lisible.
+- La truie enregistrée est une vieille truie qui s'endort, pas une truie qui allaite. Les voix de porcelets sont réelles, mais pas celles de nouveau-nés de quelques minutes. Cœur, souffle, succion, métal et ventilation sont synthétiques.
+- La naissance se fait sans liquide ni cordon visible. Yeux ouverts dès la naissance : communément admis, source précise non trouvée.
+- Les ondes vont 200 fois moins vite que le vrai son, pour être vues.
+
+## Non testé
+- Vrais téléphones et ordinateurs : fluidité, chargement, vibration, son au casque. Le son n'a été que mesuré, pas écouté.
