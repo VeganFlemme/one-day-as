@@ -1,8 +1,9 @@
 import { defineConfig } from 'vite';
 import { viteSingleFile } from 'vite-plugin-singlefile';
-// « --mode fichier » produit une seule page HTML qui s'ouvre sans serveur.
+// « --mode fichier » produit une seule page HTML qui s'ouvre sans serveur ; « --mode etude », la même chose pour l'étude visuelle.
+const seule = { fichier: { outDir: 'dist-fichier' }, etude: { outDir: 'dist-etude', rollupOptions: { input: 'direction.html' } } };
 export default defineConfig(({ mode }) => ({
   base: './',
-  plugins: mode === 'fichier' ? [viteSingleFile()] : [],
-  build: { outDir: mode === 'fichier' ? 'dist-fichier' : 'dist', chunkSizeWarningLimit: 900 },
+  plugins: seule[mode] ? [viteSingleFile()] : [],
+  build: { outDir: 'dist', chunkSizeWarningLimit: 900, ...seule[mode] },
 }));
