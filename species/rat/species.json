@@ -1,0 +1,27 @@
+{
+ "id": "rat",
+ "nom": "Rat",
+ "nomScientifique": "Rattus norvegicus",
+ "vision": {
+  "champDegres": 300,
+  "binoculaireDegres": 30,
+  "acuiteDecimale": 0.03,
+  "matriceCouleurs": [
+   [
+    -0.128,
+    1.128,
+    0
+   ],
+   [
+    -0.128,
+    1.128,
+    0
+   ],
+   [
+    0.0815,
+    -0.0815,
+    1
+   ]
+  ]
+ }
+}

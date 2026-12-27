@@ -1,0 +1,58 @@
+{
+ "titre": "Entrer",
+ "annonce": "Tu vas être une rate de laboratoire. Une minute et demie, sans sang.",
+ "encore": "Encore",
+ "phrases": {
+  "dors": [
+   "Tu dors contre elle.",
+   "recit"
+  ],
+  "moustaches": [
+   "Tes moustaches touchent avant toi.",
+   "moustaches"
+  ],
+  "gauche": [
+   "Une odeur, à gauche.",
+   "stereo"
+  ],
+  "dresse": [
+   "Tu te dresses.",
+   "cage"
+  ],
+  "couvercle": [
+   "Le couvercle est trop bas.",
+   "cage"
+  ],
+  "ombre": [
+   "Une ombre, au-dessus.",
+   "ciel"
+  ],
+  "main": [
+   "La main.",
+   "ressenti"
+  ],
+  "jour": [
+   "Elle revient chaque jour.",
+   "vie"
+  ],
+  "la": [
+   "Elle est là.",
+   "recit"
+  ]
+ },
+ "fin": [
+  "Toi, tu peux sortir.",
+  "Elle, son étude dure 28 jours. Ensuite, on la tue.",
+  "vie"
+ ],
+ "faits": [
+  "recit",
+  "moustaches",
+  "stereo",
+  "uv",
+  "cage",
+  "ciel",
+  "ressenti",
+  "vie"
+ ]
+}

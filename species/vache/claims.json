@@ -1,0 +1,92 @@
+[
+ {
+  "id": "recit",
+  "niveau": "imagine",
+  "texte": "Cette journée est composée.",
+  "explication": "Une vache qui a vêlé la veille, en bâtiment, avec une brosse et deux traites par jour. Chaque élément est courant, mais leur ordre et leur durée sont une mise en scène."
+ },
+ {
+  "id": "couleurs",
+  "niveau": "etabli",
+  "texte": "Le rouge et le vert se confondent.",
+  "explication": "Ses cônes sont sensibles vers 450 et 555 nm. L’image applique ce calcul aux couleurs humaines.",
+  "source": "jacobs-1998",
+  "passage": "The location of peak sensitivity of an S-cone mechanism varied from about 444 to 455 nm for the three species; analogous values for an M/L-cone were tightly clumped at about 552-555 nm",
+  "population": "bovins, chèvres et moutons",
+  "pays": "laboratoire",
+  "annee": "1998",
+  "verifie": "2026-12-27"
+ },
+ {
+  "id": "net",
+  "niveau": "imagine",
+  "texte": "La netteté est adoucie.",
+  "explication": "Aucune mesure de la netteté de sa vue n’a été lue pour ce film. Le flou est un choix de mise en scène."
+ },
+ {
+  "id": "brosse",
+  "niveau": "probable",
+  "texte": "Tu pousses pour l’avoir.",
+  "explication": "Des vaches ont poussé une barrière aussi lourde pour une brosse que pour du fourrage frais.",
+  "source": "mcconnachie-2018",
+  "passage": "cows worked as hard for access to fresh feed and the brush ( p = 0",
+  "population": "vaches laitières",
+  "pays": "laboratoire",
+  "annee": "2018",
+  "verifie": "2026-12-27"
+ },
+ {
+  "id": "voix",
+  "niveau": "probable",
+  "texte": "Chaque voix est unique.",
+  "explication": "La voix d’une vache reste reconnaissable, que la situation soit bonne ou mauvaise.",
+  "source": "green-2019",
+  "passage": "cattle vocal individuality of high-frequency calls is stable across different emotionally loaded farming contexts",
+  "population": "génisses",
+  "pays": "Australie",
+  "annee": "2019",
+  "verifie": "2026-12-27"
+ },
+ {
+  "id": "appel",
+  "niveau": "imagine",
+  "texte": "Cette voix, tu la connais.",
+  "explication": "Les voix sont individuelles, c’est mesuré. Qu’elle reconnaisse celle de ce petit-là, à ce moment, est notre interprétation."
+ },
+ {
+  "id": "separe",
+  "niveau": "etabli",
+  "texte": "Il est né hier.",
+  "explication": "Un veau de race laitière est le plus souvent séparé de sa mère dès la naissance, puis nourri au lait distribué.",
+  "source": "hellec",
+  "passage": "Un veau de race laitière est le plus souvent séparé de sa mère dès la naissance et élevé en allaitement artificiel",
+  "population": "veaux de race laitière",
+  "pays": "France",
+  "annee": "2023",
+  "verifie": "2026-12-27"
+ },
+ {
+  "id": "veau",
+  "niveau": "probable",
+  "texte": "La séparation le change.",
+  "explication": "Après la séparation, treize veaux ont moins répondu à des signaux ambigus, comme après un écornage au fer. Les auteurs y voient un signe d’humeur basse.",
+  "source": "daros-2014",
+  "passage": "This bias was similar to that shown by calves experiencing pain in the hours after hot-iron dehorning",
+  "population": "13 veaux",
+  "pays": "Canada",
+  "annee": "2014",
+  "verifie": "2026-12-27"
+ },
+ {
+  "id": "vie",
+  "niveau": "etabli",
+  "texte": "Six ans, en moyenne.",
+  "explication": "En France, une vache laitière meurt en moyenne à 71,1 mois, soit 5,9 ans, après trois lactations environ.",
+  "source": "reussir-2025",
+  "passage": "en 2025, avec une durée de vie moyenne de 71,1 mois",
+  "population": "vaches laitières suivies au contrôle laitier",
+  "pays": "France",
+  "annee": "2025",
+  "verifie": "2026-12-27"
+ }
+]

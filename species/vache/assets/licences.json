@@ -1,0 +1,32 @@
+[
+ {
+  "fichier": "voix.mp3",
+  "titre": "CowRumIA Bovine Vocalization Dataset",
+  "source": "https://zenodo.org/records/20406266",
+  "licence": "CC BY 4.0",
+  "auteur": "Daniel Alejandro Tena Salas et collègues",
+  "modification": "extrait, filtré, assemblé"
+ },
+ {
+  "fichier": "voix.mp3",
+  "titre": "Cow Breathing and Chewing",
+  "source": "https://freesound.org/s/764587/",
+  "licence": "CC0 1.0",
+  "auteur": "elricadavis",
+  "modification": "extrait, filtré, assemblé"
+ },
+ {
+  "fichier": "voix.mp3",
+  "titre": "milking parlour",
+  "source": "https://freesound.org/s/660697/",
+  "licence": "CC0 1.0",
+  "auteur": "bruno.auzet",
+  "modification": "extrait, filtré, assemblé"
+ },
+ {
+  "fichier": "voix.json",
+  "titre": "Repères des sons",
+  "source": "projet",
+  "licence": "projet"
+ }
+]

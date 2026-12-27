@@ -63,6 +63,10 @@ export function particules(n: number, boite: [number, number, number], taille: n
     fragmentShader: 'varying float a; uniform vec3 c; void main(){ float r=length(gl_PointCoord-.5); gl_FragColor=vec4(c*a*smoothstep(.5,.08,r),1.); }' });
   const pts = new THREE.Points(g, m); pts.frustumCulled = false; return { pts, maj(t: number, centre: THREE.Vector3) { m.uniforms.t.value = t; m.uniforms.o.value.copy(centre); }, ecran(h: number) { m.uniforms.h.value = h; } };
 }
+/** Lampe avec ombre, la seule d'une scène. */
+export function lampe(couleur: THREE.ColorRepresentation, force: number, de: number[], vers: number[], angle = 0.8, portee = 0, flou = 0.7) { const l = new THREE.SpotLight(couleur, force, portee, angle, flou, 1.4); l.position.copy(V(de)); l.target.position.copy(V(vers)); l.castShadow = true; l.shadow.mapSize.set(1024, 1024); l.shadow.bias = -0.0006; l.shadow.normalBias = 0.01; l.shadow.camera.near = 0.1; const g = new THREE.Group(); g.add(l, l.target); return Object.assign(g, { lampe: l }); }
+/** Hasard toujours identique : le même décor à chaque visite. */
+export const hasard = (n: number) => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
 /** Décor simple : une scène, une brume, et ce que l'écran a besoin de savoir. */
 export class Plateau implements Decor {
   scene = new THREE.Scene(); private aEcran: ((h: number) => void)[] = [];
@@ -71,4 +75,21 @@ export class Plateau implements Decor {
   forme(g: THREE.BufferGeometry, m: THREE.Material, x = 0, y = 0, z = 0) { const o = new THREE.Mesh(g, m); o.castShadow = o.receiveShadow = true; return this.ajouter(o, x, y, z); }
   poussiere(p: ReturnType<typeof particules>) { this.aEcran.push(p.ecran); this.scene.add(p.pts); return p; }
   hauteurEcran(h: number) { for (const f of this.aEcran) f(h); }
+}
+/** Un poisson, tête vers +z, long de `l`. Une seule forme avec couleurs aux sommets : dos sombre, ventre clair. */
+export function poisson(l: number, dos: THREE.ColorRepresentation, flanc: THREE.ColorRepresentation, ventre: THREE.ColorRepresentation, haut = 1, finesse = 4) {
+  const k = l, c = corps(([[-0.42, 0.006, 0.022], [-0.34, 0.012, 0.03], [-0.18, 0.035, 0.062], [0, 0.055, 0.092], [0.2, 0.055, 0.092], [0.34, 0.045, 0.07], [0.44, 0.028, 0.038], [0.49, 0.004, 0.006]] as [number, number, number][]).map(([z, x, y]) => [z * k, x * k, y * k * haut]), 16, finesse), nag = (p: number[]) => { const g = new THREE.BufferGeometry(); const t: number[] = []; for (let i = 0; i < p.length; i += 9) t.push(...p.slice(i, i + 9), ...p.slice(i, i + 3), ...p.slice(i + 6, i + 9), ...p.slice(i + 3, i + 6)); g.setAttribute('position', new THREE.Float32BufferAttribute(t.map((x) => x * k), 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(new Array((t.length / 3) * 2).fill(0), 2)); g.computeVertexNormals(); return g; };
+  const h = haut, g = fondre(c, nag([0, 0.02, -0.41, 0, 0.12, -0.54, 0, 0, -0.48, 0, -0.02, -0.41, 0, 0, -0.48, 0, -0.12, -0.54, 0, 0.02, -0.41, 0, 0, -0.48, 0, -0.02, -0.41, 0, 0.085 * h, 0.1, 0, 0.15 * h, 0, 0, 0.08 * h, -0.05, 0, -0.06 * h, -0.17, 0, -0.12 * h, -0.27, 0, -0.045 * h, -0.27, 0, 0.055 * h, -0.2, 0, 0.09 * h, -0.27, 0, 0.045 * h, -0.27, 0.05, -0.04, 0.26, 0.12, -0.08, 0.14, 0.05, -0.06, 0.19, -0.05, -0.04, 0.26, -0.05, -0.06, 0.19, -0.12, -0.08, 0.14])), P = g.attributes.position, a = new THREE.Color(dos), b = new THREE.Color(flanc), d = new THREE.Color(ventre), C: number[] = [], q = new THREE.Color();
+  for (let i = 0; i < P.count; i++) { const y = P.getY(i) / (0.09 * k * h), z = P.getZ(i) / k; q.copy(b).lerp(a, THREE.MathUtils.smoothstep(y, 0.05, 0.55)).lerp(d, THREE.MathUtils.smoothstep(-y, 0.1, 0.6)); if (Math.hypot(z - 0.415, (y - 0.12) * 0.09) < 0.013 && Math.abs(P.getX(i)) > 0.02 * k) q.setRGB(0.01, 0.01, 0.01); C.push(q.r, q.g, q.b); } g.setAttribute('color', new THREE.Float32BufferAttribute(C, 3)); return g;
+}
+/** Matière de poisson : la queue ondule toute seule, chaque corps à son rythme. `maj` par le temps. */
+export function nageuse(o: { metal?: number; rugosite?: number; amplitude?: number; vitesse?: number; axe?: 'x' | 'y'; longueur?: number } = {}) {
+  const u = { t: { value: 0 }, amp: { value: o.amplitude ?? 0.06 }, vn: { value: o.vitesse ?? 9 }, lg: { value: o.longueur ?? 0.5 } }, m = new THREE.MeshStandardMaterial({ vertexColors: true, metalness: o.metal ?? 0.35, roughness: o.rugosite ?? 0.35 });
+  m.onBeforeCompile = (s) => { Object.assign(s.uniforms, u); s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nuniform float t,amp,vn,lg;').replace('#include <begin_vertex>', `#include <begin_vertex>\n{ float ph=0.; \n#ifdef USE_INSTANCING\nph=instanceMatrix[3].x*3.+instanceMatrix[3].y*7.+float(gl_InstanceID)*1.7;\n#endif\nfloat q=clamp(.35-position.z/lg,0.,1.6); transformed.${o.axe ?? 'x'}+=sin(t*vn+ph+position.z*5./lg)*amp*q*q; }`); }; return { m, maj(t: number) { u.t.value = t; } };
+}
+/** La surface de l'eau vue d'en dessous, et ses rayons. `maj(t)`. */
+export function surface(taille: number, clair: THREE.ColorRepresentation, sombre: THREE.ColorRepresentation) {
+  const m = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, side: THREE.DoubleSide, uniforms: { t: { value: 0 }, a: { value: new THREE.Color(clair) }, b: { value: new THREE.Color(sombre) }, k: { value: 1 }, l: { value: taille } }, vertexShader: 'varying vec2 p; void main(){ p=position.xy; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }',
+    fragmentShader: '/* au loin, elle se fond dans l’eau */ varying vec2 p; uniform float t,k,l; uniform vec3 a,b; float w(vec2 q){ float s=0.; for(int i=0;i<4;i++){ float f=float(i); q=mat2(.8,.6,-.6,.8)*q*1.45+vec2(t*.13,-t*.09)*(1.+f*.3); s+=abs(sin(q.x+sin(q.y*1.3+t*.4)))*pow(.62,f);} return s; } void main(){ float r=length(p)/l*2.; float c=pow(clamp(1.6-w(p*1.6)*.75,0.,1.),2.2); vec3 q=mix(b,a,exp(-r*r*5.)*.75)+a*c*exp(-r*r*14.)*.8; gl_FragColor=vec4(q*k,smoothstep(.75,.12,r)); }' });
+  const o = new THREE.Mesh(new THREE.PlaneGeometry(taille, taille).rotateX(Math.PI / 2), m); o.userData.invisible = true; return { o, maj(t: number, k = 1) { m.uniforms.t.value = t; m.uniforms.k.value = k; } };
 }

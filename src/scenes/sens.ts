@@ -33,7 +33,7 @@ export class Sens {
           vec3 n=normalize(vN), v=normalize(cameraPosition-vM); float bord=pow(1.-min(abs(dot(n,v)),1.),1.8), forme=.1+1.1*bord; vec3 c=vec3(0.);
           float grain=.55+.9*n3(vM*150.);
           for(int i=0;i<${NB};i++){ float age=src[i].w; if(age>6.) continue; float d=distance(vM,src[i].xyz), r=age*vit, q=r-d;
-            float onde=exp(-q*q*1400.)+.45*exp(-pow(q-.09,2.)*2600.), sillage=step(0.,q)*exp(-q*1.35)*.8*forme*grain;
+            float e=1.5/vit, z=q*e; float onde=exp(-z*z*1400.)+.45*exp(-pow(z-.09,2.)*2600.), sillage=step(0.,q)*exp(-z*1.35)*.8*forme*grain;
             c+=col[i].rgb*col[i].w*(onde*1.5*(.4+.6*forme)+sillage)*exp(-age*.5)/(1.+d/portee); }
           if(points>0.){ vec3 g=floor(vM*70.), q=fract(vM*70.)-.5; float pt=step(.45,h3(g+3.7))*smoothstep(.5,.12,length(q)); c*=mix(1.,pt*4.5,points); }
           float pres=distance(vM,nez);

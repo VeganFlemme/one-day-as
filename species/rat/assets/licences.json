@@ -1,0 +1,40 @@
+[
+ {
+  "fichier": "voix.mp3",
+  "titre": "Vocalisations de rats, 20220603_MLE_03_04",
+  "source": "https://zenodo.org/records/20624473",
+  "licence": "CC BY 4.0",
+  "auteur": "Elodie Ey et collègues",
+  "modification": "extrait, filtré, assemblé"
+ },
+ {
+  "fichier": "voix.mp3",
+  "titre": "Female Rat 22kHz extinction",
+  "source": "https://zenodo.org/records/20626528",
+  "licence": "CC BY 4.0",
+  "auteur": "Emma Cahill",
+  "modification": "extrait, filtré, assemblé"
+ },
+ {
+  "fichier": "voix.mp3",
+  "titre": "rat gnawing a rusk",
+  "source": "https://freesound.org/s/143250/",
+  "licence": "CC0 1.0",
+  "auteur": "Zabuhailo",
+  "modification": "extrait, filtré, assemblé"
+ },
+ {
+  "fichier": "voix.mp3",
+  "titre": "Laboratory fridge air-conditioner plus door closing",
+  "source": "https://freesound.org/s/324667/",
+  "licence": "CC0 1.0",
+  "auteur": "kentspublicdomain",
+  "modification": "extrait, filtré, assemblé"
+ },
+ {
+  "fichier": "voix.json",
+  "titre": "Repères des sons",
+  "source": "projet",
+  "licence": "projet"
+ }
+]

@@ -22,9 +22,11 @@ On vit à la place de l'animal, on ne le contrôle pas. Le film avance tout seul
 - `sens.echo(1)` : l'onde ne laisse que des points de lumière (écholocalisation). `sens.allure(v)` : vitesse des ondes.
 - `son` : `voix(banque, groupe, point, {gain, hauteur})`, `boucle(banque, groupe, gain, point)`, `bourdon(fréquence, gain, point)`, `rumeur(fréquence, q, gain, point)`, `souffle`, `note`, `metal`, `ouvrir(fréquence, durée)` pour étouffer (sous l'eau).
 
+- `coupe: true` sur une clé : on arrive d'un coup dans un autre lieu, dans le noir. `f.porter(groupe)`, dans `chaque`, attache des formes à la tête (museau, bras, antennes) : x à droite, y en haut, -z devant.
+
 ## Les formes (`src/scenes/atelier.ts`)
 
-`matiere` (peau, roche, bois, sans image), `corps` (sections le long de +z), `tube`, `bossuer`, `fondre`, `Foule` (des centaines de corps en un dessin), `jambes` et `main` (les humains), `particules`, `Plateau`.
+`matiere` (peau, roche, bois, sans image), `corps` (sections le long de +z), `tube`, `bossuer`, `fondre`, `Foule` (des centaines de corps en un dessin), `jambes` et `main` (les humains), `particules`, `lampe` (avec ombre), `poisson` et `nageuse` (corps qui ondulent), `surface` (l'eau vue d'en dessous), `hasard`, `Plateau`.
 
 ## Échelle
 

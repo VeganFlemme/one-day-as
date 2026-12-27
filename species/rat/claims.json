@@ -1,0 +1,86 @@
+[
+ {
+  "id": "recit",
+  "niveau": "imagine",
+  "texte": "Cette journée est composée.",
+  "explication": "Une rate de laboratoire en cage standard, avec une compagne. Rien ne dit que ce type d’étude est le plus fréquent : il a été choisi parce que son déroulement est écrit et public."
+ },
+ {
+  "id": "moustaches",
+  "niveau": "probable",
+  "texte": "Tes moustaches te guident.",
+  "explication": "Sans leurs moustaches, deux rats se rencontrent moins souvent et s’alignent mal, face à face.",
+  "source": "wolfe-2011",
+  "passage": "Whisker trimming disrupted facial alignment and reduced the frequency of interactions",
+  "population": "rats de laboratoire",
+  "pays": "laboratoire",
+  "annee": "2011",
+  "verifie": "2026-12-27"
+ },
+ {
+  "id": "stereo",
+  "niveau": "probable",
+  "texte": "L’odeur vient de la gauche.",
+  "explication": "Un rat situe une odeur en une ou deux inspirations, en comparant ses deux narines.",
+  "source": "rajan-2006",
+  "passage": "rats trained on an odor-localization task can localize odors accurately in one or two sniffs",
+  "population": "rats entraînés",
+  "pays": "laboratoire",
+  "annee": "2006",
+  "verifie": "2026-12-27"
+ },
+ {
+  "id": "uv",
+  "niveau": "etabli",
+  "texte": "Tes couleurs ne sont pas les nôtres.",
+  "explication": "Il voit l’ultraviolet et distingue peu de couleurs. L’écran ne montre pas l’ultraviolet : les teintes du film sont une approximation.",
+  "source": "jacobs-2001",
+  "passage": "rats are approximately equally sensitive to middle-wavelength and UV lights",
+  "population": "rats",
+  "pays": "laboratoire",
+  "annee": "2001",
+  "verifie": "2026-12-27"
+ },
+ {
+  "id": "cage",
+  "niveau": "probable",
+  "texte": "Le couvercle est trop bas.",
+  "explication": "Dans un grand enclos, un rat jeune se dresse 178 fois par jour. En cage standard, à 13 mois, il s’étire 53 fois par jour contre 6 : peut-être pour compenser.",
+  "source": "makowska-2016",
+  "passage": "Standard-housed rats stretched much more frequently than semi-naturalistic-housed rats (53 versus 6 bouts per day at 13 months), perhaps in compensation for inability to stretch upright and to relieve stiffness caused by low mobility associated with standard housing. These findings suggest that standard laboratory cages interfer",
+  "population": "rates",
+  "pays": "Canada",
+  "annee": "2016",
+  "verifie": "2026-12-27"
+ },
+ {
+  "id": "ciel",
+  "niveau": "probable",
+  "texte": "Une ombre, au-dessus.",
+  "explication": "Ses deux yeux gardent le ciel en vue. Une forme au-dessus de lui le fait aussitôt chercher un abri.",
+  "source": "wallace-2013",
+  "passage": "Overhead visual stimuli presented to rats freely exploring an open arena evoke an immediate shelter-seeking behaviour",
+  "population": "rats libres de bouger",
+  "pays": "laboratoire",
+  "annee": "2013",
+  "verifie": "2026-12-27"
+ },
+ {
+  "id": "ressenti",
+  "niveau": "imagine",
+  "texte": "La peur est notre lecture.",
+  "explication": "On mesure une fuite, un cri, une posture. Ce que la rate ressent quand la main arrive est une interprétation."
+ },
+ {
+  "id": "vie",
+  "niveau": "etabli",
+  "texte": "Vingt-huit jours.",
+  "explication": "Dans cet essai de toxicité normalisé, une substance est donnée chaque jour pendant 28 jours. À la fin, les animaux survivants sont tués et examinés.",
+  "source": "ocde-407",
+  "passage": "at the conclusion of the test surviving animals are euthanised and necropsied",
+  "population": "rongeurs de laboratoire",
+  "pays": "international",
+  "annee": "2008",
+  "verifie": "2026-12-27"
+ }
+]

@@ -1,0 +1,98 @@
+[
+ {
+  "id": "recit",
+  "niveau": "imagine",
+  "texte": "Ce trajet est imaginé.",
+  "explication": "Suivre une danse, trouver les fleurs, rentrer, puis l’ouverture de la ruche par l’apiculteur : chaque moment existe, mais leur suite en une minute est une mise en scène. Une vraie sortie dure bien plus longtemps."
+ },
+ {
+  "id": "antennes",
+  "niveau": "probable",
+  "texte": "Tes antennes lisent la danse.",
+  "explication": "Dans le noir, la position des antennes de celle qui suit dépend de l’angle entre son corps et celui de la danseuse. C’est sans doute ainsi qu’elle comprend la direction.",
+  "source": "hadjitofi-2024",
+  "passage": "previously unremarked correlation between antennal position and the relative body axes of dancer and follower bees",
+  "population": "abeilles suivant une danse",
+  "pays": "laboratoire",
+  "annee": "2024",
+  "verifie": "2026-12-27"
+ },
+ {
+  "id": "electrique",
+  "niveau": "probable",
+  "texte": "Elle fait vibrer l’air et un champ électrique.",
+  "explication": "Une abeille est chargée. Quand elle danse, son champ fait bouger les antennes des voisines. Son rôle réel dans la ruche reste une hypothèse.",
+  "source": "greggers-2013",
+  "passage": "the electrically charged flagellum is moved by constant and modulated electric fields and more strongly so if sound and electric fields interact",
+  "population": "abeilles domestiques",
+  "pays": "laboratoire",
+  "annee": "2013",
+  "verifie": "2026-12-27"
+ },
+ {
+  "id": "lieu",
+  "niveau": "probable",
+  "texte": "La danse donne un lieu.",
+  "explication": "Des abeilles qui avaient suivi une danse, relâchées ailleurs, ont cherché vers le vrai lieu de la nourriture. La danse dirait donc un endroit, pas seulement une direction.",
+  "source": "wang-2023",
+  "passage": "Searches were biased toward the true location of the food",
+  "population": "abeilles recrutées par une danse",
+  "pays": "plein air",
+  "annee": "2023",
+  "verifie": "2026-12-27"
+ },
+ {
+  "id": "uv",
+  "niveau": "etabli",
+  "texte": "Tu vois l’ultraviolet.",
+  "explication": "Ses trois récepteurs réagissent surtout vers 340 nm (ultraviolet), 430 (bleu) et 535 (vert). Elle voit mal le rouge.",
+  "source": "peitsch-1992",
+  "passage": "The distribution of maximal sensitivity values (lambda max) shows 3 major peaks at 340 nm, 430 nm and 535 nm and a small peak at 600 nm",
+  "population": "43 espèces d’hyménoptères",
+  "pays": "laboratoire",
+  "annee": "1992",
+  "verifie": "2026-12-27"
+ },
+ {
+  "id": "net",
+  "niveau": "etabli",
+  "texte": "Tu vois flou.",
+  "explication": "Elle ne sépare plus des rayures dont la période descend sous 2,5 degrés environ. Le film est un peu plus net, pour rester lisible.",
+  "source": "horridge-2003",
+  "passage": "the limit of resolution is near 3.5 degrees, but when receptor modulation is the cue, the limit is near 2.5 degrees",
+  "population": "abeilles entraînées",
+  "pays": "laboratoire",
+  "annee": "2003",
+  "verifie": "2026-12-27"
+ },
+ {
+  "id": "fumee",
+  "niveau": "probable",
+  "texte": "La fumée brouille les odeurs.",
+  "explication": "La fumée réduit pour un temps la réponse des antennes au signal d’alarme, et aussi à une odeur de fleur. Lu dans un article de 2018 qui cite la mesure de 1995.",
+  "source": "gage-2018",
+  "passage": "It was found that smoke reduced the electroantennograph response of honey bee antennae to both alarm pheromones and a floral odor, suggesting that smoke interferes temporarily with olfaction in general ( Visscher et al",
+  "population": "abeilles domestiques",
+  "pays": "États-Unis",
+  "annee": "1995, cité en 2018",
+  "verifie": "2026-12-27"
+ },
+ {
+  "id": "couleurs",
+  "niveau": "imagine",
+  "texte": "Ces couleurs sont traduites.",
+  "explication": "Un écran ne montre pas l’ultraviolet. Les fleurs sont donc peintes en fausses couleurs : ce qui brille ici est ce qui ressortirait pour elle."
+ },
+ {
+  "id": "vie",
+  "niveau": "probable",
+  "texte": "Plus d’un tiers de risque, chaque jour dehors.",
+  "explication": "Une fois butineuse, le risque de mourir est resté de 36 % par jour de butinage dans cette étude.",
+  "source": "prado-2020",
+  "passage": "individuals experience a constant mortality risk of 9% and 36% per hour of foraging and per foraging day, respectively",
+  "population": "ouvrières suivies individuellement",
+  "pays": "France",
+  "annee": "2020",
+  "verifie": "2026-12-27"
+ }
+]

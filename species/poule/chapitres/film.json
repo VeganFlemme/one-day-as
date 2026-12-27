@@ -1,0 +1,58 @@
+{
+ "titre": "Entrer",
+ "annonce": "Tu vas être une poule pondeuse, en cage. Une minute et demie, sans sang.",
+ "encore": "Encore",
+ "phrases": {
+  "lumiere": [
+   "La lumière s’allume.",
+   "recit"
+  ],
+  "serrees": [
+   "Vous êtes serrées.",
+   "cage"
+  ],
+  "couleurs": [
+   "Tu as plus de couleurs que nous.",
+   "cones"
+  ],
+  "nid": [
+   "Tu cherches un nid.",
+   "gakel"
+  ],
+  "pris": [
+   "Il est pris.",
+   "recit"
+  ],
+  "plains": [
+   "Tu te plains.",
+   "gakel"
+  ],
+  "poussiere": [
+   "Tu te baignes dans la poussière.",
+   "poussiere"
+  ],
+  "rien": [
+   "Il n’y a pas de poussière.",
+   "poussiere"
+  ],
+  "nuit": [
+   "La nuit tombe d’un coup.",
+   "recit"
+  ]
+ },
+ "fin": [
+  "Toi, tu peux sortir.",
+  "Elle, elle reste jusqu’à ses 72 semaines, environ.",
+  "vie"
+ ],
+ "faits": [
+  "recit",
+  "cage",
+  "cones",
+  "ouie",
+  "gakel",
+  "poussiere",
+  "image",
+  "vie"
+ ]
+}

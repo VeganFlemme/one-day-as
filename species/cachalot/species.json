@@ -1,0 +1,27 @@
+{
+ "id": "cachalot",
+ "nom": "Cachalot",
+ "nomScientifique": "Physeter macrocephalus",
+ "vision": {
+  "champDegres": 250,
+  "binoculaireDegres": 30,
+  "acuiteDecimale": 0.1,
+  "matriceCouleurs": [
+   [
+    0.25,
+    0.55,
+    0.2
+   ],
+   [
+    0.25,
+    0.55,
+    0.2
+   ],
+   [
+    0.25,
+    0.55,
+    0.2
+   ]
+  ]
+ }
+}

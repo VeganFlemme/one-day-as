@@ -1,0 +1,98 @@
+[
+ {
+  "id": "recit",
+  "niveau": "imagine",
+  "texte": "Cette journée est composée.",
+  "explication": "Un poulpe commun sauvage : chasse, sommeil, puis un casier. Chaque moment est documenté, leur suite est une mise en scène."
+ },
+ {
+  "id": "gout",
+  "niveau": "etabli",
+  "texte": "Tes ventouses goûtent.",
+  "explication": "Les ventouses portent des récepteurs qui sentent au contact des molécules peu solubles : un goût par le toucher.",
+  "source": "giesen-2020",
+  "passage": "thereby defining a form of contact-dependent, aquatic chemosensation",
+  "population": "poulpes",
+  "pays": "laboratoire",
+  "annee": "2020",
+  "verifie": "2026-12-27"
+ },
+ {
+  "id": "bras",
+  "niveau": "etabli",
+  "texte": "Ton bras cherche tout seul, ou presque.",
+  "explication": "Le poulpe apprend un labyrinthe avec un seul bras, au toucher. Les bras agissent beaucoup par eux-mêmes, mais le cerveau reçoit ce qu’ils sentent.",
+  "source": "gutnick-2020",
+  "passage": "although octopus arms have a great capacity to act independently, they are also subject to central control",
+  "population": "poulpes communs",
+  "pays": "laboratoire",
+  "annee": "2020",
+  "verifie": "2026-12-27"
+ },
+ {
+  "id": "chasse",
+  "niveau": "probable",
+  "texte": "Un poisson chasse avec toi.",
+  "explication": "Des poulpes chassent en groupe avec des poissons : eux explorent, lui décide quand partir. Il lui arrive de frapper un partenaire. Autre espèce de poulpe.",
+  "source": "sampaio-2024",
+  "passage": "triggering partner control mechanisms (that is, punching) and benefits for the de facto leader, the octopus",
+  "population": "Octopus cyanea et poissons de récif",
+  "pays": "mer Rouge",
+  "annee": "2024",
+  "verifie": "2026-12-27"
+ },
+ {
+  "id": "sommeil",
+  "niveau": "probable",
+  "texte": "Tu dors. Ta peau change.",
+  "explication": "Son sommeil alterne calme et activité. Dans la phase active, la peau change de motifs comme à l’éveil. Dire qu’il rêve serait imaginé.",
+  "source": "pophale-2023",
+  "passage": "High-density electrophysiological recordings from the central brain reveal that the local field potential (LFP) activity during active sleep resembles that of waking",
+  "population": "poulpes Octopus laqueus",
+  "pays": "laboratoire",
+  "annee": "2023",
+  "verifie": "2026-12-27"
+ },
+ {
+  "id": "douleur",
+  "niveau": "probable",
+  "texte": "Il évite l’endroit où il a eu mal.",
+  "explication": "Des poulpes ont évité le lieu d’une douleur et préféré celui où elle a cessé.",
+  "source": "crook-2021",
+  "passage": "octopuses avoided contexts in which pain was experienced, preferred a location in which they experienced relief from pain",
+  "population": "poulpes",
+  "pays": "laboratoire",
+  "annee": "2021",
+  "verifie": "2026-12-27"
+ },
+ {
+  "id": "casier",
+  "niveau": "etabli",
+  "texte": "Un nouvel abri.",
+  "explication": "Dans les Asturies, en Espagne, les petits bateaux pêchent le poulpe avec des casiers posés au fond.",
+  "source": "ainsworth-2023",
+  "passage": "common octopus is caught using traps and is one of seven species that make up 66% of seafood landings by local artisanal fleets (García-de-la-Fuente et al",
+  "population": "poulpes communs",
+  "pays": "Espagne",
+  "annee": "2023",
+  "verifie": "2026-12-27"
+ },
+ {
+  "id": "image",
+  "niveau": "imagine",
+  "texte": "L’image est approchée.",
+  "explication": "Aucune mesure de ses couleurs n’a été lue pour ce film. L’image est presque sans couleur, par prudence."
+ },
+ {
+  "id": "vie",
+  "niveau": "etabli",
+  "texte": "Un à deux ans.",
+  "explication": "Le poulpe commun de l’Atlantique vit souvent plus d’un an, au plus presque deux.",
+  "source": "pirhadi-2023",
+  "passage": "The lifespan of O. vulgaris from several regions in the Atlantic frequently exceeds 1 year and may reach a maximum of nearly 2 years",
+  "population": "poulpes communs",
+  "pays": "Atlantique",
+  "annee": "2023",
+  "verifie": "2026-12-27"
+ }
+]

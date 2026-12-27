@@ -1,0 +1,86 @@
+[
+ {
+  "id": "recit",
+  "niveau": "imagine",
+  "texte": "Cette journée est composée.",
+  "explication": "Une poule en cage aménagée. C’est un des modes d’élevage permis dans l’Union européenne ; d’autres poules vivent au sol ou dehors. Les moments sont resserrés en une minute."
+ },
+ {
+  "id": "cage",
+  "niveau": "etabli",
+  "texte": "Vous êtes serrées.",
+  "explication": "Une cage aménagée prévoit 750 cm² par poule, un peu plus qu’une feuille A4, avec perchoirs, nid et grattoir.",
+  "source": "efsa-2023",
+  "passage": "provide 750 cm2 space per animal",
+  "population": "poules pondeuses",
+  "pays": "Union européenne",
+  "annee": "2023",
+  "verifie": "2026-12-27"
+ },
+ {
+  "id": "cones",
+  "niveau": "etabli",
+  "texte": "Tu as plus de couleurs que nous.",
+  "explication": "Son œil a cinq types de cônes, rangés en mosaïques régulières. Nous en avons trois. L’écran ne peut pas montrer ces couleurs.",
+  "source": "kram-2010",
+  "passage": "Birds have five types of cones including four single cones,",
+  "population": "poulets",
+  "pays": "laboratoire",
+  "annee": "2010",
+  "verifie": "2026-12-27"
+ },
+ {
+  "id": "ouie",
+  "niveau": "probable",
+  "texte": "Tu entends plus grave que nous.",
+  "explication": "Quatre poules ont entendu de 9,1 Hz à 7,2 kHz, mieux que nous sous 64 Hz.",
+  "source": "hill-2014",
+  "passage": "their hearing range extends from 9.1 Hz to 7.2 kHz",
+  "population": "quatre poules",
+  "pays": "laboratoire",
+  "annee": "2014",
+  "verifie": "2026-12-27"
+ },
+ {
+  "id": "gakel",
+  "niveau": "probable",
+  "texte": "Tu te plains.",
+  "explication": "Empêchée d’accéder à ce qu’elle cherche, une poule pousse un gloussement particulier, le « gakel ». Le nid est la situation qui en provoque le plus.",
+  "source": "zimmerman-2000",
+  "passage": "Frustration in the nest context elicited more gakel-calls than the other contexts",
+  "population": "poules pondeuses",
+  "pays": "laboratoire",
+  "annee": "2000",
+  "verifie": "2026-12-27"
+ },
+ {
+  "id": "poussiere",
+  "niveau": "etabli",
+  "texte": "Il n’y a pas de poussière.",
+  "explication": "Sans matière à gratter, une poule fait quand même les gestes du bain de poussière, dans le vide. Cela montre que ce besoin n’est pas satisfait.",
+  "source": "efsa-2023",
+  "passage": "Studies on adult birds show that sham dustbathing is an indicator that the resources needed to permit the behavioural need to dustbathe are inadequate",
+  "population": "poules adultes",
+  "pays": "Union européenne",
+  "annee": "2023",
+  "verifie": "2026-12-27"
+ },
+ {
+  "id": "image",
+  "niveau": "imagine",
+  "texte": "L’image est approchée.",
+  "explication": "Une poule voit presque tout autour d’elle, avec un œil de chaque côté. Aucune mesure de sa netteté n’a été lue pour ce film."
+ },
+ {
+  "id": "vie",
+  "niveau": "etabli",
+  "texte": "72 semaines.",
+  "explication": "Une poule arrive vers 15 à 18 semaines et reste jusqu’à la fin de sa période de ponte, vers 72 semaines. Certains élevages la gardent plus longtemps.",
+  "source": "efsa-2023",
+  "passage": "remain there until the end of their productive period at around 72 weeks of age",
+  "population": "poules pondeuses",
+  "pays": "Union européenne",
+  "annee": "2023",
+  "verifie": "2026-12-27"
+ }
+]

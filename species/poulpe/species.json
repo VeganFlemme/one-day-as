@@ -1,0 +1,27 @@
+{
+ "id": "poulpe",
+ "nom": "Poulpe commun",
+ "nomScientifique": "Octopus vulgaris",
+ "vision": {
+  "champDegres": 320,
+  "binoculaireDegres": 30,
+  "acuiteDecimale": 0.3,
+  "matriceCouleurs": [
+   [
+    0.4,
+    0.5,
+    0.1
+   ],
+   [
+    0.3,
+    0.6,
+    0.1
+   ],
+   [
+    0.25,
+    0.5,
+    0.25
+   ]
+  ]
+ }
+}

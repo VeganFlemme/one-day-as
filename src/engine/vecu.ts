@@ -10,7 +10,7 @@ import { vibrer, type Son } from './son';
 
 type P = [number, number, number];
 /** À l'instant t, l'œil est en p et regarde vers. Entre deux clés, le mouvement est continu. */
-export interface Cle { t: number; p: P; vers: P }
+export interface Cle { t: number; p: P; vers: P; /** On arrive ici d'un coup, dans le noir : un autre lieu, un autre moment. */ coupe?: boolean }
 export interface Moment { t: number; faire(f: Vecu): void }
 /** Le corps, toujours audible et sensible. Périodes en secondes ; 0 : absent. `allure` : comment la tête bouge en avançant. */
 export interface Corps { coeur: number; force?: number; frequence?: number; souffle: number; allure: 'pas' | 'vol' | 'nage' | 'aucune'; foulee?: number; ampleur?: number }
@@ -37,6 +37,8 @@ export class Vecu {
   onde(p: THREE.Vector3, couleur: THREE.ColorRepresentation, force = 1, texte?: string) {
     if (this.avance) return; this.sens.onde(p, couleur, force); const c = this.cote(p); if (texte) this.sortie.sousTitre(texte, c); if (texte && Math.abs(c) > this.demiChamp()) this.sortie.bord(Math.sign(c), force);
   }
+  /** Attache des formes à la tête : museau, bras, antennes. Repère : x à droite, y en haut, -z devant. À appeler dans `chaque`. */
+  porter(o: THREE.Object3D) { o.position.copy(this.r.camera.position); o.quaternion.copy(this.r.camera.quaternion); }
   sousTitre(texte: string) { this.sortie.sousTitre(texte, 0); }
   /** Les autres sens par-dessus la vue : 0 absents, 0,5 mêlés, 1 presque seuls. En d secondes. */
   autresSens(k: number, d = 1.5) { this.sensVoulu = k; this.sensV = 2.4 / Math.max(0.1, d); }
@@ -59,8 +61,8 @@ export class Vecu {
   /** Courbe continue entre les clés, même si elles sont espacées inégalement. */
   private suivre(t: number, quoi: 'p' | 'vers', o: THREE.Vector3) {
     const L = this.s.cles, n = L.length; if (n === 1 || t <= L[0].t) return o.fromArray(L[0][quoi]); if (t >= L[n - 1].t) return o.fromArray(L[n - 1][quoi]);
-    let i = 0; while (i < n - 2 && t >= L[i + 1].t) i++; const a = L[i], b = L[i + 1], d = b.t - a.t, u = (t - a.t) / d, u2 = u * u, u3 = u2 * u, z = L[Math.max(0, i - 1)], c = L[Math.min(n - 1, i + 2)];
-    const comp = (k: 0 | 1 | 2) => { const ma = i === 0 ? 0 : (b[quoi][k] - z[quoi][k]) / (b.t - z.t), mb = i === n - 2 ? 0 : (c[quoi][k] - a[quoi][k]) / (c.t - a.t); return (2 * u3 - 3 * u2 + 1) * a[quoi][k] + (u3 - 2 * u2 + u) * d * ma + (3 * u2 - 2 * u3) * b[quoi][k] + (u3 - u2) * d * mb; };
+    let i = 0; while (i < n - 2 && t >= L[i + 1].t) i++; const a = L[i], b = L[i + 1], d = b.t - a.t; if (b.coupe) return o.fromArray(a[quoi]); const debut = i === 0 || a.coupe, fin = i === n - 2 || L[i + 2].coupe, u = (t - a.t) / d, u2 = u * u, u3 = u2 * u, z = L[Math.max(0, i - 1)], c = L[Math.min(n - 1, i + 2)];
+    const comp = (k: 0 | 1 | 2) => { const ma = debut ? 0 : (b[quoi][k] - z[quoi][k]) / (b.t - z.t), mb = fin ? 0 : (c[quoi][k] - a[quoi][k]) / (c.t - a.t); return (2 * u3 - 3 * u2 + 1) * a[quoi][k] + (u3 - 2 * u2 + u) * d * ma + (3 * u2 - 2 * u3) * b[quoi][k] + (u3 - u2) * d * mb; };
     return o.set(comp(0), comp(1), comp(2));
   }
   private placer(dt: number) {
@@ -85,7 +87,7 @@ export class Vecu {
     this.touche = Math.max(0, this.touche - dt * 1.8); this.champ = D(this.champ, this.champVoulu, this.champV, dt); r.camera.fov = C((r.fovBase as number) * this.champ, 20, 125); r.camera.updateProjectionMatrix();
     this.placer(dt); this.s.chaque?.(dt, this.t, this, k);
     sens.forceOdeur = D(sens.forceOdeur, this.force * (1 + 0.6 * r.autresSens), 2, dt); sens.maj(dt, r.camera.position, r.camera, 1 - 0.5 * r.autresSens); if (!this.avance) son.oreille(r.camera.position, new THREE.Vector3(0, 0, -1).applyQuaternion(r.camera.quaternion), new THREE.Vector3(0, 1, 0).applyQuaternion(r.camera.quaternion));
-    r.autresSens = D(r.autresSens, this.sensVoulu, this.sensV, dt); r.chaleur = D(r.chaleur, this.chaud, 1.5, dt); this.noir = S(this.t, 0, 1.2);
+    r.autresSens = D(r.autresSens, this.sensVoulu, this.sensV, dt); r.chaleur = D(r.chaleur, this.chaud, 1.5, dt); this.noir = S(this.t, 0, 1.2); for (const x of this.s.cles) if (x.coupe) this.noir *= S(Math.abs(this.t - x.t), 0.05, 0.9);
     r.noir = this.noir; if (this.t >= this.s.duree) { this.etape = 'fin'; this.t = 0; this.sortie.fin(); }
   }
 }

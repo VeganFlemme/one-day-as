@@ -1,4 +1,4 @@
-// Regarder et faire une pause : l'histoire avance toute seule. Téléphone : glisser. Ordinateur : souris ou flèches.
+// Regarder et faire une pause : l'histoire avance toute seule. Téléphone : glisser. Ordinateur : souris ou flèches ; un clic ou Échap met en pause.
 
 export type Geste = 'pause';
 export class Commandes {
@@ -7,7 +7,7 @@ export class Commandes {
   private touches = new Set<string>(); private doigt: { id: number; x: number; y: number } | null = null;
 
   constructor(private toile: HTMLElement, private geste: (g: Geste) => void) {
-    toile.addEventListener('pointerdown', (e) => { if (!this.actif || this.doigt) return; if (e.pointerType === 'touch') this.tactile = true; try { toile.setPointerCapture(e.pointerId); } catch { /* souris déjà capturée */ } this.doigt = { id: e.pointerId, x: e.clientX, y: e.clientY }; if (e.pointerType === 'mouse') this.saisir(); });
+    toile.addEventListener('pointerdown', (e) => { if (!this.actif || this.doigt) return; if (e.pointerType === 'mouse' && document.pointerLockElement) { this.geste('pause'); return; } if (e.pointerType === 'touch') this.tactile = true; try { toile.setPointerCapture(e.pointerId); } catch { /* souris déjà capturée */ } this.doigt = { id: e.pointerId, x: e.clientX, y: e.clientY }; if (e.pointerType === 'mouse') this.saisir(); });
     toile.addEventListener('pointermove', (e) => {
       if (!this.actif) return; const d = this.doigt; if (e.pointerType === 'mouse') { if (Math.abs(e.movementX) + Math.abs(e.movementY) < 400) this.tourner(e.movementX, e.movementY); return; }
       if (d?.id !== e.pointerId) return; const x = e.clientX - d.x, y = e.clientY - d.y; d.x = e.clientX; d.y = e.clientY; this.tourner(x * 1.5, y * 1.2);

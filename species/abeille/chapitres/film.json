@@ -1,0 +1,63 @@
+{
+ "titre": "Entrer",
+ "annonce": "Tu vas être une abeille ouvrière, de la ruche aux fleurs. Une minute et demie.",
+ "encore": "Encore",
+ "phrases": {
+  "noir": [
+   "Il fait noir.",
+   "recit"
+  ],
+  "antennes": [
+   "Tes antennes la touchent.",
+   "antennes"
+  ],
+  "danse": [
+   "Elle danse.",
+   "electrique"
+  ],
+  "lieu": [
+   "Elle te dit où aller.",
+   "lieu"
+  ],
+  "uv": [
+   "Tu vois l’ultraviolet.",
+   "uv"
+  ],
+  "bois": [
+   "Tu bois.",
+   "recit"
+  ],
+  "rentre": [
+   "Tu rentres.",
+   "recit"
+  ],
+  "fumee": [
+   "De la fumée.",
+   "recit"
+  ],
+  "plus": [
+   "Tu ne sens plus rien.",
+   "fumee"
+  ],
+  "cadre": [
+   "Le cadre s’en va.",
+   "recit"
+  ]
+ },
+ "fin": [
+  "Toi, tu peux sortir.",
+  "Elle, chaque jour dehors, elle a plus d’une chance sur trois de mourir.",
+  "vie"
+ ],
+ "faits": [
+  "recit",
+  "antennes",
+  "electrique",
+  "lieu",
+  "uv",
+  "net",
+  "fumee",
+  "couleurs",
+  "vie"
+ ]
+}

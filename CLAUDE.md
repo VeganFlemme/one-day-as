@@ -21,7 +21,7 @@ Répondre et écrire en français. Lire d'abord [docs/CAHIER_DES_CHARGES.md](doc
 
 ## État
 
-Étapes 0 à 2 faites. Étape 3 en cours : cinq personnes testent « Naître » ([docs/TESTS.md](docs/TESTS.md)), puis corrections. Le modèle de chapitre commun est tiré de « Naître » : [docs/MODELE_CHAPITRE.md](docs/MODELE_CHAPITRE.md). `prototype.html` est l'ancien prototype, `direction.html` l'étude de l'étape 1. Espèces suivantes : [docs/ESPECES.md](docs/ESPECES.md). Leurs sens, leur intelligence, leurs liens et leurs ressentis : [docs/BIOLOGIE.md](docs/BIOLOGIE.md).
+Étapes 0 à 2 faites. Étape 3 en cours : les huit animaux ont chacun un film guidé, encore brut pour les sept nouveaux (vache, poule, abeille, rat, saumon, cachalot, poulpe). Restent la relecture de leurs faits, les finitions, puis le test par cinq personnes ([docs/TESTS.md](docs/TESTS.md)). Le modèle de chapitre commun est tiré de « Naître » : [docs/MODELE_CHAPITRE.md](docs/MODELE_CHAPITRE.md). `prototype.html` est l'ancien prototype, `direction.html` l'étude de l'étape 1. Espèces suivantes : [docs/ESPECES.md](docs/ESPECES.md). Leurs sens, leur intelligence, leurs liens et leurs ressentis : [docs/BIOLOGIE.md](docs/BIOLOGIE.md).
 
 ## Commandes
 
