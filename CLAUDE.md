@@ -21,7 +21,7 @@ Répondre et écrire en français. Lire d'abord [docs/CAHIER_DES_CHARGES.md](doc
 
 ## État
 
-Étape 0 faite. Le code actuel est l'ancien prototype (un porc à l'engrais, trois minutes) : il ne suit pas encore le cahier des charges. Prochaine étape : 1, direction visuelle.
+Étape 0 faite. Étape 1, direction visuelle : `direction.html`, à valider avant l'étape 2 (chapitre « Naître »). `index.html` reste l'ancien prototype. Espèces suivantes : [docs/ESPECES.md](docs/ESPECES.md).
 
 ## Commandes
 
@@ -29,11 +29,15 @@ Répondre et écrire en français. Lire d'abord [docs/CAHIER_DES_CHARGES.md](doc
 - `npm run check` : contrôle des affirmations, sources et licences, puis des types
 - `npm run build` : site statique dans `dist/`
 - `npm run build:fichier` : une seule page HTML dans `dist-fichier/`, qui s'ouvre sans serveur
+- `npm run build:etude` : l'étude visuelle en une seule page, dans `dist-etude/`
+- `tools/blender/tout.sh` : refabrique la truie et les porcelets (Python 3.13 avec `bpy`, et `gltf-transform`)
 - `node tools/vision-matrix.mjs 439 556` : matrice de couleurs pour deux pics de cônes
 
 ## Repères
 
 - `src/engine/` et `src/senses/` ne nomment aucune espèce ; tout ce qui est propre à l'une d'elles est dans `species/<espece>/`.
+- `src/scenes/` : décor et animaux de la case (`maternite.ts`), peau et soies (`peau.ts`), yeux humains ou de cochon (`regard.ts`).
+- `direction.html#fixe=cochon&nu=1` fige l'image pour une capture ; `oeil=`, `vise=`, `fov=` déplacent la caméra.
 - Un nouveau fait affiché va dans `claims.json`, sa référence dans `sources/bibliographie.json`.
 - L'adresse terminée par `#essai` expose `window.essai` ; `jeu().avancerDe(dt)` et `dessiner(dt)` permettent de tester image par image.
 - Pas de multi-échantillonnage sur la cible cubique : three.js ne le gère pas.
