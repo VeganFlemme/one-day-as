@@ -1,5 +1,11 @@
 {
  "titre": "Naître",
+ "annonce": "Tu vas naître dans un élevage de cochons. Environ deux minutes, sans sang.",
+ "encore": "Naître encore",
+ "gestes": {
+  "agir": "Téter",
+  "voix": "Appeler"
+ },
  "phrases": {
   "chaleur": [
    "Il fait chaud.",

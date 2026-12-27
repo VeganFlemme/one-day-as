@@ -27,7 +27,7 @@ for (const sp of readdirSync('species')) {
     [...d.justification, ...d.cartes.map((c) => c.id), ...d.evenements.map((e) => e.carte).filter(Boolean), ...Object.values(d.toucher), ...Object.values(d.contexte)].forEach((i) => need(i, f));
     for (const t of Object.values(d.lieu.textures)) if (!existsSync(`${dir}/assets/${t}`)) errors.push(`${sp} : texture ${t} introuvable`);
   }
-  if (existsSync(`${dir}/chapitres`)) for (const f of readdirSync(`${dir}/chapitres`)) { const c = read(`${dir}/chapitres/${f}`); [...Object.values(c.phrases).map((x) => x[1]), c.fin[2], ...c.faits].forEach((i) => need(i, f)); }
+  if (existsSync(`${dir}/chapitres`)) for (const f of readdirSync(`${dir}/chapitres`).filter((x) => x.endsWith('.json'))) { const c = read(`${dir}/chapitres/${f}`); [...Object.values(c.phrases).map((x) => x[1]), c.fin[2], ...c.faits].forEach((i) => need(i, f)); }
   const lic = read(`${dir}/assets/licences.json`);
   for (const f of readdirSync(`${dir}/assets`)) if (f !== 'licences.json') {
     const l = lic.find((x) => x.fichier === f);
